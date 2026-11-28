@@ -2,7 +2,7 @@
 
 Family winery and cellar in Oševljek, in the Lower Vipava Valley (Primorska, Slovenia).
 
-**Website:** https://voixy25.github.io/VinaSkomina/
+**Website:** https://vina.skomina.si
 
 ## About
 
@@ -21,6 +21,28 @@ The cellar makes a house white blend, sold by the litre, and cures its own meats
 ## Languages
 
 Slovenian (default), English and Italian. The language switch updates the whole page, including image descriptions. Each language also has its own tasting page (`en/`, `it/`, `sl/`).
+
+## Development
+
+A static site in HTML, CSS and vanilla JavaScript, with no build step. It uses Leaflet 1.9.4 (from unpkg) with Google map tiles, DM Sans and Newsreader from Google Fonts, FormSubmit for the enquiry form and Cloudflare Turnstile against spam.
+
+Run locally:
+
+    python3 -m http.server 8000
+
+Then open http://localhost:8000.
+
+Structure:
+
+- `index.html` - the page, with all three languages in `data-sl`, `data-en` and `data-it` attributes
+- `styles.css`, `script.js` - styles; language switch, map, booking form and animations
+- `sl/`, `en/`, `it/` - per-language tasting pages that forward to the main page
+- `*.webp`, `klet.jpg`, `favicon.svg` - images
+- `robots.txt`, `sitemap.xml`, `CNAME`
+
+`styles.css` and `script.js` are cache-busted with manual `?v=` strings in `index.html`.
+
+Deploy: GitHub Pages publishes the `main` branch to the domain in `CNAME`. A push to `main` goes live.
 
 ## Visiting
 
