@@ -30,7 +30,7 @@
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
 .form-grid + .form-grid { margin-top: var(--s-3); }
 .notice-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--s-2); }
-.form-group { display: grid; gap: 0.35rem; min-width: 0; }
+.form-group { display: grid; align-content: start; gap: 0.35rem; min-width: 0; }
 .form-group.full { grid-column: 1 / -1; }
 label { font-weight: 600; font-size: var(--fs-0); color: var(--green); }
 input, select, textarea { width: 100%; min-height: 48px; padding: 0.6rem 0.8rem; border: 1.5px solid var(--green); border-radius: var(--radius); background: var(--straw-hi); color: var(--ink); font: 400 var(--fs-1)/1.4 var(--text); }
