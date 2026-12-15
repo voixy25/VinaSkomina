@@ -165,7 +165,7 @@ button, .btn { touch-action: manipulation; font: inherit; }
 /* Shared section parts */
 .section-head { display: grid; gap: var(--s-3); margin-bottom: var(--s-6); padding-bottom: var(--s-4); border-bottom: 7px double currentColor; }
 .section-head h2, .cellar h2, .terroir h2 { font-size: var(--fs-3); }
-.section-head p { margin: 0; }
+.section-head p { margin: 0; max-width: none; }
 .plate { margin: 0; padding: 8px; background: var(--straw); box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.6); }
 .plate img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .label { position: relative; background: var(--straw-hi) var(--paper); background-size: 240px; }
@@ -223,7 +223,7 @@ button, .btn { touch-action: manipulation; font: inherit; }
 .tier h3 { font-size: var(--fs-2); padding-right: 7rem; }
 .tier p { margin: 0; }
 .tier-stamp { position: absolute; top: 1.4rem; right: 1.4rem; padding: 0.35rem 0.6rem; border: 2px solid var(--vermilion); color: var(--vermilion-deep); font: 700 1.05rem/1.1 var(--display); transform: rotate(-4deg); font-variant-numeric: tabular-nums; background: var(--straw-hi); }
-.tier .btn { justify-self: start; margin-top: var(--s-2); }
+.tier .btn { justify-self: center; margin-top: var(--s-2); }
 .visit-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 4.5rem); margin-top: var(--s-7); align-items: start; }
 .visit-grid > * { min-width: 0; }
 .faq h3, .booking-box h3 { font-size: var(--fs-2); margin-bottom: var(--s-3); }
@@ -241,8 +241,13 @@ button, .btn { touch-action: manipulation; font: inherit; }
 /* Notes from the cellar */
 .notes { padding: 0 0 var(--s-7); }
 .notes h2 { font-size: var(--fs-2); margin-bottom: var(--s-3); }
-.notes-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-block: 7px double var(--rule); }
+/* Static grid by default (no JS, reduced motion); notes-carousel.js turns it into a drifting strip */
+.notes-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-block: 7px double var(--rule); }
 .notes-list li + li { border-left: 1px solid var(--hairline); }
+.notes-list.is-drifting { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.notes-list.is-drifting::-webkit-scrollbar { display: none; }
+.notes-list.is-drifting li { flex: 0 0 clamp(260px, 31%, 400px); border-left: 0; border-right: 1px solid var(--hairline); }
+.notes-list a:focus-visible { outline-offset: -4px; }
 .notes-list a { display: block; height: 100%; padding: var(--s-4) var(--s-3); font: 700 var(--fs-1)/1.3 var(--display); color: var(--green); text-decoration: none; }
 .notes-list a:hover { text-decoration: underline; }
 
@@ -251,18 +256,12 @@ button, .btn { touch-action: manipulation; font: inherit; }
 .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); border-top: 7px double var(--straw); padding-top: var(--s-5); }
 .footer-brand { display: grid; gap: 0.3rem; align-content: start; }
 .footer-brand .logo-name { font: 700 clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem)/1 var(--display); text-transform: uppercase; color: var(--straw); }
-#privacyNotice summary { font-weight: 400; text-decoration: underline; text-underline-offset: 0.2em; list-style: none; }
-#privacyNotice summary::-webkit-details-marker { display: none; }
-.footer-contact { display: grid; gap: 0.1rem; font-style: normal; align-content: start; }
+.footer-contact { display: grid; gap: 0.1rem; font-style: normal; align-content: start; justify-self: end; justify-items: end; text-align: right; }
 .footer-contact a { min-height: 44px; display: inline-flex; align-items: center; }
-#privacyNotice summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
-#privacyNotice p { font-size: 0.92rem; color: var(--green-soft); }
 .footer-legal { grid-column: 1 / -1; display: grid; gap: var(--s-1); padding-top: var(--s-3); border-top: 1px solid var(--hairline-light); font-size: 0.9rem; color: var(--green-soft); }
 .footer-legal a { min-height: 44px; display: inline-flex; align-items: center; }
-.footer-legal-top { position: relative; min-height: 44px; }
-.footer-legal-top > a { position: absolute; top: 0; right: 0; }
-.footer-legal-top #privacyNotice summary { width: fit-content; }
-.footer-legal-top #privacyNotice p { max-width: 68ch; }
+.footer-legal-top { display: flex; justify-content: space-between; gap: var(--s-4); }
+.footer-link-btn { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 /* Copyright and credit share a row while it is at least 25rem wide; below that each takes a full centred line */
 .footer-legal-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--s-4); }
 /* Relies on min-width: auto + nowrap: the clamped 0 basis then resolves to each item's text width */
@@ -286,8 +285,9 @@ button, .btn { touch-action: manipulation; font: inherit; }
 @media (max-width: 860px) {
   .cellar-grid, .terroir-grid, .good, .tiers, .visit-grid, .footer-grid { grid-template-columns: 1fr; }
   .good-flip .good-photo { order: 0; }
-  .notes-list { grid-template-columns: 1fr; }
-  .notes-list li + li { border-left: 0; border-top: 1px solid var(--hairline); }
+  .notes-list { grid-template-columns: repeat(2, 1fr); }
+  .notes-list.is-drifting li { flex-basis: 78%; }
+  .footer-contact { justify-self: start; justify-items: start; text-align: left; }
 }
 @media (max-width: 640px) {
   .offer { grid-template-columns: 1fr; }
@@ -299,6 +299,12 @@ button, .btn { touch-action: manipulation; font: inherit; }
   .terroir-band img { aspect-ratio: 4 / 3; }
   .ticket, .contents > div { grid-template-columns: 1fr; gap: 0.1rem; }
   .tier h3 { padding-right: 0; padding-top: 2.6rem; }
+  .booking-trust-note { text-align: center; }
+  .notes-list { grid-template-columns: 1fr; }
+  .notes-list li + li { border-left: 0; border-top: 1px solid var(--hairline); }
+  .notes-list.is-drifting li + li { border-top: 0; }
   .booking-trust-note > span:not(.dot) { display: block; }
+  .booking-phone-callout { flex-direction: column; justify-content: center; text-align: center; gap: var(--s-1); }
+  .footer-legal-top { justify-content: center; gap: var(--s-6); }
   .booking-trust-note > .dot { display: none; }
 }

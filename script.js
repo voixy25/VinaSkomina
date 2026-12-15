@@ -213,7 +213,7 @@ const itemData = {
     sl: {
       cat: 'Ob najavljenih obiskih vinske kleti',
       title: 'Napolitanske pice iz vrtljive peči',
-      desc: 'Za goste ob degustacijah v vinski kleti v naši električni vrtljivi peči pečemo sveže napolitanske pice, obložene tudi z našo panceto, šalamom ali pršutom.',
+      desc: 'Za goste ob degustacijah v naši električni vrtljivi peči pri kleti pečemo sveže napolitanske pice, obložene tudi z našo panceto, šalamom ali pršutom.',
       specs: [
         ['Peč', 'Električna vrtljiva peč za pico'],
         ['Slog', 'Napolitanska pica'],
@@ -230,7 +230,7 @@ const itemData = {
     en: {
       cat: 'Scheduled wine cellar visits',
       title: 'Neapolitan Pizza',
-      desc: 'During scheduled wine cellar visits, we bake fresh Neapolitan pizzas in our rotating electric oven, often topped with our own pancetta, šalam, or prosciutto.',
+      desc: 'During scheduled wine cellar visits, we bake fresh Neapolitan pizzas in our rotating electric oven by the cellar, often topped with our own pancetta, šalam, or prosciutto.',
       specs: [
         ['Oven', 'Rotating electric pizza oven'],
         ['Style', 'Neapolitan pizza'],
@@ -247,7 +247,7 @@ const itemData = {
     it: {
       cat: 'Visite in cantina su prenotazione',
       title: 'Pizze Napoletane dal Forno Rotante',
-      desc: 'Durante le degustazioni in cantina sforniamo per gli ospiti pizze napoletane fresche nel nostro forno elettrico rotante, farcite anche con la nostra pancetta, salame o prosciutto crudo.',
+      desc: 'Durante le degustazioni in cantina sforniamo per gli ospiti pizze napoletane fresche nel nostro forno elettrico rotante accanto alla cantina, farcite anche con la nostra pancetta, salame o prosciutto crudo.',
       specs: [
         ['Forno', 'Forno elettrico rotante per pizza'],
         ['Stile', 'Pizza napoletana'],
@@ -630,6 +630,33 @@ function closeFaqModal() {
   if (!modal || !modal.classList.contains('open')) return;
   modal.classList.remove('open');
   unlockPageScroll();
+  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus({ preventScroll: true });
+    lastFocusedElement = null;
+  }
+}
+
+function openPrivacyModal(event) {
+  // Modifier and middle clicks keep the link's new-tab behaviour; the hash opens the modal there.
+  if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.button)) return;
+  event?.preventDefault();
+  const modal = document.getElementById('privacyModal');
+  if (!modal || modal.classList.contains('open')) return;
+  closeWineModal();
+  closeFaqModal();
+  closeMenu();
+  lastFocusedElement = document.activeElement;
+  modal.classList.add('open');
+  lockPageScroll();
+  focusModalFirstElement(modal);
+}
+
+function closePrivacyModal() {
+  const modal = document.getElementById('privacyModal');
+  if (!modal || !modal.classList.contains('open')) return;
+  modal.classList.remove('open');
+  unlockPageScroll();
+  if (location.hash === '#privacyNotice') history.replaceState(null, '', location.pathname + location.search);
   if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
     lastFocusedElement.focus({ preventScroll: true });
     lastFocusedElement = null;
@@ -1290,6 +1317,7 @@ document.addEventListener('keydown', event => {
     const field = document.querySelector('.airbnb-field-btn[aria-expanded="true"]');
     closeWineModal();
     closeFaqModal();
+    closePrivacyModal();
     closeMenu();
     closeAllAirbnbPopovers();
     field?.focus({ preventScroll: true });
@@ -1297,11 +1325,32 @@ document.addEventListener('keydown', event => {
   if (document.body.classList.contains('modal-open')) trapModalFocus(event);
 });
 
+// Desktop: the header turns sticky once ~30% of its Rezerviraj button has scrolled out of view.
+const STICKY_CTA_HIDDEN_SHARE = 0.3;
+const STICKY_FALLBACK_PX = 24;
+let stickyThreshold = STICKY_FALLBACK_PX;
+let stickyThresholdStale = true;
+
+function measureStickyThreshold() {
+  const header = document.getElementById('siteHeader');
+  const cta = header?.querySelector('.nav-cta');
+  if (!header || header.classList.contains('scrolled')) return;
+  stickyThresholdStale = false;
+  if (!cta || cta.offsetParent === null) {
+    stickyThreshold = STICKY_FALLBACK_PX;
+    return;
+  }
+  const rect = cta.getBoundingClientRect();
+  stickyThreshold = Math.max(STICKY_FALLBACK_PX, rect.top + window.scrollY + rect.height * STICKY_CTA_HIDDEN_SHARE);
+}
+
 function updateNavigation() {
   const section = [...document.querySelectorAll('section[data-section]')].reverse()
     .find(el => el.getBoundingClientRect().top <= window.innerHeight * .42);
   updateActiveDots(section?.id);
-  document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 24);
+  const header = document.getElementById('siteHeader');
+  if (stickyThresholdStale) measureStickyThreshold();
+  header.classList.toggle('scrolled', window.scrollY > stickyThreshold);
   const pastHero = document.getElementById('domov').getBoundingClientRect().bottom < 100;
   const booking = document.getElementById('degustacije').getBoundingClientRect().top < window.innerHeight;
   document.getElementById('floatingActions').classList.toggle('visible', pastHero && !booking);
@@ -1422,7 +1471,7 @@ function updateScrollProgress() {
 }
 
 window.addEventListener('scroll', updateScrollProgress, { passive: true });
-window.addEventListener('resize', updateScrollProgress, { passive: true });
+window.addEventListener('resize', () => { stickyThresholdStale = true; updateScrollProgress(); }, { passive: true });
 window.addEventListener('load', updateScrollProgress);
 
 /* Custom Airbnb-Style Select & Date Picker */
@@ -1704,10 +1753,7 @@ window.addEventListener('DOMContentLoaded', () => {
     return;
   }
   setLang(currentLang);
-  document.querySelector('.notice-link').addEventListener('click', () => {
-    document.getElementById('privacyNotice').open = true;
-  });
-  const openPrivacyFromHash = () => { if (location.hash === '#privacyNotice') document.getElementById('privacyNotice').open = true; };
+  const openPrivacyFromHash = () => { if (location.hash === '#privacyNotice') openPrivacyModal(); };
   openPrivacyFromHash();
   window.addEventListener('hashchange', openPrivacyFromHash);
   initAirbnbSelects();
@@ -1716,6 +1762,8 @@ window.addEventListener('DOMContentLoaded', () => {
   initBookingForm();
   initBottomSheetSwipe('wineModal', closeWineModal);
   initBottomSheetSwipe('faqModal', closeFaqModal);
+  initBottomSheetSwipe('privacyModal', closePrivacyModal);
   updateScrollProgress();
+  document.fonts?.ready.then(() => { stickyThresholdStale = true; updateScrollProgress(); });
 
 });
