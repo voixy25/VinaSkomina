@@ -1,0 +1,40 @@
+/* Vina Skomina · blog pages: a straw label page for reading. Tokens come from styles.css. */
+
+.blog-bar { position: sticky; top: 0; z-index: 40; padding-inline: var(--gutter); background: var(--straw) var(--paper); background-size: 240px; border-bottom: 7px double var(--rule); }
+.blog-nav { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.blog-nav li + li::before { content: "\00b7"; padding-inline: 0.2rem; }
+.blog-nav li { display: flex; align-items: center; }
+.blog-nav a { display: block; padding: 0.7rem 0.45rem; color: var(--ink); text-decoration: none; }
+.blog-nav a[aria-current="page"], .blog-nav a:hover { color: var(--green); text-decoration: underline; }
+
+.blog-main { max-width: 46rem; padding-block: var(--s-6) var(--s-7); }
+.crumbs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: var(--s-5); font-size: var(--fs-0); color: var(--ink-soft); }
+.crumbs a { color: var(--green); }
+
+.blog-head { padding-bottom: var(--s-4); margin-bottom: var(--s-4); border-bottom: 7px double var(--rule); }
+.blog-head h1 { font-size: var(--fs-3); margin-bottom: var(--s-2); }
+.blog-head p { margin: 0; }
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-list li { border-bottom: 1px solid var(--hairline); }
+.post-list a { display: grid; gap: 0.3rem; padding: var(--s-4) 0; color: inherit; text-decoration: none; }
+.post-list strong { font: 700 var(--fs-2)/1.2 var(--display); color: var(--green); text-wrap: balance; }
+.post-list span { color: var(--ink-soft); }
+.post-list time, .post time { font-size: var(--fs-0); color: var(--vermilion-deep); font-variant-numeric: tabular-nums; }
+.post-list a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; }
+
+.post h1 { font-size: var(--fs-3); margin: var(--s-1) 0 var(--s-4); padding-bottom: var(--s-4); border-bottom: 7px double var(--rule); }
+.post h2 { font-size: var(--fs-2); margin: var(--s-5) 0 var(--s-2); }
+.post p, .post li { max-width: 66ch; }
+.post .lead { font-size: var(--fs-2); line-height: 1.45; color: var(--ink); }
+.post ul, .post ol { padding-left: 1.2rem; margin: 0 0 var(--s-3); }
+.post li { margin-bottom: 0.35rem; }
+.post a:not(.btn) { color: var(--green); font-weight: 600; }
+.post figure { margin: var(--s-5) 0; padding: 8px; background: var(--straw-hi); box-shadow: 0 18px 36px -24px rgba(0, 0, 0, 0.55); }
+.post figcaption { padding-top: var(--s-1); font-size: var(--fs-0); color: var(--ink-soft); }
+.post-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-6); padding: var(--s-4); border: 2px solid var(--rule); outline: 1px solid var(--rule); outline-offset: -7px; }
+.post-cta p { flex: 1 1 100%; margin: 0; }
+.post-cta .post-phone { color: var(--green); font: 700 var(--fs-1) var(--display); min-height: 44px; display: inline-flex; align-items: center; }
+
+@media (max-width: 860px) {
+  .blog-bar nav { display: none; }
+}

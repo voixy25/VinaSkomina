@@ -1,4 +1,4 @@
-let currentLang = 'sl';
+let currentLang = document.documentElement.lang;
 let wineQty = 1;
 let currentModalKey = null;
 
@@ -224,7 +224,7 @@ const itemData = {
       prices: [
         ['Klasična napolitanska pica (na pico)', '9 €'],
         ['Pica z našimi mesninami (na pico)', '12 €'],
-        ['Degustacija s picami (na osebo)', '22 €']
+        ['Degustacija s picami (na osebo)', '25 €']
       ]
     },
     en: {
@@ -241,7 +241,7 @@ const itemData = {
       prices: [
         ['Classic Neapolitan pizza (per pizza)', '9 €'],
         ['Pizza with cured meats (per pizza)', '12 €'],
-        ['Pizza tasting menu (per person)', '22 €']
+        ['Pizza tasting menu (per person)', '25 €']
       ]
     },
     it: {
@@ -258,7 +258,7 @@ const itemData = {
       prices: [
         ['Pizza napoletana classica (a pizza)', '9 €'],
         ['Pizza con i nostri salumi (a pizza)', '12 €'],
-        ['Menu degustazione con pizza (a persona)', '22 €']
+        ['Menu degustazione con pizza (a persona)', '25 €']
       ]
     }
   }
@@ -292,6 +292,13 @@ function updateQtyUI() {
   const cardUnit = document.getElementById('cardWineQtyUnit');
   const modalUnit = document.getElementById('modalWineQtyUnit');
 
+  const rate = wineQty >= 10 ? 5.5 : 6;
+  const total = new Intl.NumberFormat(currentLang, {
+    style: 'currency', currency: 'EUR', minimumFractionDigits: 2
+  }).format(rate * wineQty);
+  document.querySelectorAll('.wine-total').forEach(output => {
+    output.textContent = total;
+  });
   if (cardInput) cardInput.value = wineQty;
   if (modalInput) modalInput.value = wineQty;
   if (cardUnit) cardUnit.textContent = unitText;
@@ -356,25 +363,6 @@ function setLang(lang) {
   document.querySelectorAll('[data-aria-sl]').forEach(el => {
     el.setAttribute('aria-label', el.getAttribute('data-aria-' + lang) || el.getAttribute('data-aria-sl'));
   });
-
-  const seoByLang = {
-    sl: {
-      title: 'Degustacija vin v Vipavski dolini | Vina Skomina',
-      desc: 'Degustacija domačega vina, suhomesnin in sveže pečenih napolitanskih pic v družinski vinski kleti Skomina v Vipavski dolini. Rezervirajte obisk.'
-    },
-    en: {
-      title: 'Wine Tasting in Vipava Valley | Vina Skomina',
-      desc: 'Taste homemade white wine, cellar-aged cured meats, and freshly baked Neapolitan pizza at the Skomina family wine cellar in the Vipava Valley. Book your visit.'
-    },
-    it: {
-      title: 'Degustazione di vini nella Valle del Vipacco | Vina Skomina',
-      desc: 'Degustazione di vino della casa, salumi artigianali e pizze napoletane appena sfornate nella cantina di famiglia Skomina nella Valle del Vipacco. Prenotate una visita.'
-    }
-  };
-  const seo = seoByLang[lang] || seoByLang.sl;
-  document.title = seo.title;
-  const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc) metaDesc.setAttribute('content', seo.desc);
 
   updateQtyUI();
   syncFormRequirements();
@@ -445,7 +433,8 @@ function openItemModal(key) {
   currentModalKey = key;
   const item = itemData[key];
   const info = item[currentLang] || item.sl;
-  document.getElementById('mCategory').textContent = info.cat;
+  const categoryEl = document.getElementById('mCategory');
+  if (categoryEl) categoryEl.textContent = info.cat;
   document.getElementById('mTitle').textContent = info.title;
   document.getElementById('mDesc').textContent = info.desc;
 
@@ -526,44 +515,26 @@ function syncFormRequirements() {
   const dateGroup = document.getElementById('dateGroup');
   const guestsGroup = document.getElementById('guestsGroup');
   const guestsSelect = document.getElementById('bGuests');
-  const phoneGroup = document.getElementById('phoneGroup');
-  const requiredGrid = document.getElementById('requiredFormGrid');
-  const optionalGrid = document.getElementById('optionalFormGrid');
-
-  if (dateInput) {
-    dateInput.required = !isOrder;
-  }
-
-  if (dateGroup && requiredGrid && optionalGrid) {
-    if (isOrder) {
-      if (phoneGroup && dateGroup.parentElement !== optionalGrid) {
-        optionalGrid.insertBefore(dateGroup, phoneGroup);
-      }
-      if (phoneGroup) phoneGroup.classList.remove('full');
-    } else {
-      if (guestsGroup && dateGroup.parentElement !== requiredGrid) {
-        requiredGrid.insertBefore(dateGroup, guestsGroup);
-      }
-      if (phoneGroup) phoneGroup.classList.add('full');
-    }
-  }
+  document.getElementById('meatChoices').hidden = !isOrder;
+  dateInput.required = !isOrder;
+  dateGroup.classList.toggle('full', isOrder);
 
   if (dateLabel) {
     if (isOrder) {
       if (currentLang === 'en') {
-        dateLabel.textContent = 'Cellar pickup date';
+        dateLabel.textContent = 'Cellar pickup date (optional)';
       } else if (currentLang === 'it') {
-        dateLabel.textContent = 'Data di ritiro in cantina';
+        dateLabel.textContent = 'Data di ritiro in cantina (facoltativa)';
       } else {
-        dateLabel.textContent = 'Datum prevzema v kleti';
+        dateLabel.textContent = 'Datum prevzema v kleti (neobvezno)';
       }
     } else {
       if (currentLang === 'en') {
-        dateLabel.textContent = 'Visit or pickup date';
+        dateLabel.textContent = 'Visit date';
       } else if (currentLang === 'it') {
-        dateLabel.textContent = 'Data di visita o ritiro';
+        dateLabel.textContent = 'Data della visita';
       } else {
-        dateLabel.textContent = 'Datum obiska ali prevzema';
+        dateLabel.textContent = 'Datum obiska';
       }
     }
   }
@@ -642,13 +613,7 @@ function selectTastingPackage(pkg) {
     pkgSelect.value = pkg;
     syncFormRequirements();
   }
-  if (!isDesktopScrollMode()) {
-    scrollToBooking();
-  }
-  const nameInput = document.getElementById('bName');
-  if (nameInput) {
-    setTimeout(() => nameInput.focus({ preventScroll: true }), isDesktopScrollMode() ? 250 : 600);
-  }
+  scrollToBooking();
 }
 
 function openFaqModal() {
@@ -782,7 +747,8 @@ function initTurnstileIfConfigured() {
     const renderedId = window.turnstile.render(slot, {
       sitekey: sitekey,
       action: action,
-      theme: 'dark',
+      theme: 'light',
+      size: slot.clientWidth < 300 ? 'compact' : 'normal',
       callback: function (token) {
         turnstileToken = token || '';
       },
@@ -836,9 +802,26 @@ function initBookingForm() {
 
   fieldPairs.forEach(([inputEl, errorEl]) => {
     if (!inputEl) return;
-    inputEl.addEventListener('input', () => {
-      setFieldError(inputEl, errorEl, '');
-    });
+    function validate(onBlur) {
+      const value = inputEl.value.trim();
+      const email = inputEl.type === 'email';
+      const valid = email ? EMAIL_RE.test(value) : value.length >= 2;
+      if (valid || onBlur || inputEl.hasAttribute('aria-invalid')) {
+        const messages = getFormMessages();
+        setFieldError(inputEl, errorEl, valid ? '' : email ? messages.invalidEmail : messages.nameTooShort);
+      }
+    }
+    inputEl.addEventListener('input', () => validate(false));
+    inputEl.addEventListener('blur', () => validate(true));
+  });
+  form.addEventListener('focusin', initTurnstileIfConfigured, { once: true });
+  document.getElementById('meatChoices').addEventListener('click', event => {
+    const choice = event.target.closest('button');
+    if (!choice) return;
+    const notes = document.getElementById('bNotes');
+    const label = choice.textContent;
+    if (!notes.value.includes(label)) notes.value = [notes.value.trim(), label].filter(Boolean).join(', ');
+
   });
 }
 
@@ -922,8 +905,8 @@ async function handleBooking(e) {
   const phone = (document.getElementById('bPhone')?.value || '').trim();
   const date = rawDate || '-';
   const guests = pkgValue === 'order' ? '-' : (document.getElementById('bGuests')?.value || '-');
-  const orderQty = pkgValue === 'order' ? `${wineQty} L` : '-';
   const notes = (document.getElementById('bNotes')?.value || '').trim();
+  const orderQty = pkgValue === 'order' ? notes.match(/\b\d+\s*L\b/i)?.[0] || '-' : '-';
 
   const payload = {
     name,
@@ -1154,6 +1137,8 @@ function createPopupHTML(locKey) {
 }
 
 function initTerroirMap() {
+  if (terroirMap) return;
+  document.getElementById('mapStart').hidden = true;
   const mapEl = document.getElementById('terroirMap');
   if (!mapEl) return;
 
@@ -1180,6 +1165,8 @@ function initTerroirMap() {
   });
 
   googleSatLayer.addTo(terroirMap);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) terroirMap.options.zoomAnimation = false;
 
   const groupLayers = [];
 
@@ -1210,6 +1197,7 @@ function initTerroirMap() {
 }
 
 function setMapLayer(mode) {
+  initTerroirMap();
   if (!terroirMap) return;
   const btnSat = document.getElementById('btnLayerSat');
   const btnMap = document.getElementById('btnLayerMap');
@@ -1226,6 +1214,7 @@ function setMapLayer(mode) {
 }
 
 function focusMapLocation(locKey) {
+  initTerroirMap();
   document.querySelectorAll('.map-pill').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-loc') === locKey);
   });
@@ -1235,11 +1224,11 @@ function focusMapLocation(locKey) {
   if (locKey === 'all') {
     terroirMap.closePopup();
     if (mapBoundsGroup) {
-      terroirMap.flyToBounds(mapBoundsGroup.getBounds().pad(0.28), { duration: 0.75 });
+      terroirMap.flyToBounds(mapBoundsGroup.getBounds().pad(0.28), { duration: 0.75, animate: !window.matchMedia('(prefers-reduced-motion: reduce)').matches });
     }
   } else if (mapLocations[locKey] && mapMarkers[locKey]) {
     const loc = mapLocations[locKey];
-    terroirMap.flyTo(loc.coords, loc.zoom, { duration: 0.75 });
+    terroirMap.flyTo(loc.coords, loc.zoom, { duration: 0.75, animate: !window.matchMedia('(prefers-reduced-motion: reduce)').matches });
     setTimeout(() => {
       if (mapMarkers[locKey]) mapMarkers[locKey].openPopup();
     }, 450);
@@ -1254,32 +1243,19 @@ function updateMapLanguage() {
   });
 }
 
-/* ==========================================
-   Strict 1-Gesture = 1-Section Jump Scrolling & Parallax (Desktop Only)
-   ========================================== */
-const snapSectionIds = ['domov', 'zgodba', 'terroir', 'vina', 'degustacije', 'kontakt'];
-let currentSectionIndex = 0;
-let isSectionAnimating = false;
-let wheelGestureLocked = false;
-let animUnlockTimer = null;
-let wheelQuietTimer = null;
-let scrollAnimRafId = null;
-let lastStepTime = 0;
-
-function isDesktopScrollMode() {
-  return window.innerWidth > 960 && !window.matchMedia('(pointer: coarse)').matches;
+function scrollToSection(event, id) {
+  event?.preventDefault();
+  document.getElementById(id)?.scrollIntoView();
 }
 
-function sectionTop(el) {
-  return el.getBoundingClientRect().top + window.scrollY;
+function navJump(event, id) {
+  closeMenu();
+  scrollToSection(event, id);
 }
 
-function snapTargetY(el) {
-  return Math.min(sectionTop(el), getMaxScroll());
-}
-
-function getSnapSections() {
-  return snapSectionIds.map(id => document.getElementById(id)).filter(Boolean);
+function scrollToBooking(event) {
+  scrollToSection(event, 'bookingBox');
+  document.getElementById('bName').focus({ preventScroll: true });
 }
 
 function updateActiveDots(activeId) {
@@ -1296,411 +1272,27 @@ function updateActiveDots(activeId) {
   });
 }
 
-function animateScrollToY(targetY, duration = 460) {
-  if (scrollAnimRafId) {
-    cancelAnimationFrame(scrollAnimRafId);
-    scrollAnimRafId = null;
-  }
-
-  const startY = window.scrollY;
-  const diff = targetY - startY;
-  if (Math.abs(diff) < 2) {
-    window.scrollTo({ top: targetY, behavior: 'instant' });
-    isSectionAnimating = false;
-    return;
-  }
-
-  const startTime = performance.now();
-  isSectionAnimating = true;
-  clearTimeout(animUnlockTimer);
-
-  function step(now) {
-    const elapsed = now - startTime;
-    const progress = Math.min(1, elapsed / duration);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    window.scrollTo({ top: Math.round(startY + diff * eased), behavior: 'instant' });
-
-    if (progress < 1) {
-      scrollAnimRafId = requestAnimationFrame(step);
-    } else {
-      window.scrollTo({ top: targetY, behavior: 'instant' });
-      scrollAnimRafId = null;
-      requestAnimationFrame(() => {
-        isSectionAnimating = false;
-      });
-    }
-  }
-
-  scrollAnimRafId = requestAnimationFrame(step);
-  // Safety fallback in case rAF is throttled
-  animUnlockTimer = setTimeout(() => {
-    isSectionAnimating = false;
-  }, duration + 120);
-}
-
-function scrollToSectionIndex(idx) {
-  const sections = getSnapSections();
-  if (!sections.length) return;
-  const clampedIdx = Math.max(0, Math.min(sections.length - 1, idx));
-  currentSectionIndex = clampedIdx;
-  const targetEl = sections[clampedIdx];
-
-  isSectionAnimating = true;
-  updateActiveDots(targetEl.id);
-  animateScrollToY(snapTargetY(targetEl), 950);
-}
-
-function scrollToSection(e, id) {
-  if (e) e.preventDefault();
-  if (!isDesktopScrollMode()) {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    return;
-  }
-  const idx = snapSectionIds.indexOf(id);
-  if (idx !== -1) {
-    scrollToSectionIndex(idx);
-  } else {
-    const el = document.getElementById(id);
-    if (el) animateScrollToY(snapTargetY(el), 950);
-  }
-}
-
-function scrollToFooter(e) {
-  if (e) e.preventDefault();
-  const footer = document.getElementById('kontakt');
-  if (!footer) return;
-  if (!isDesktopScrollMode()) {
-    footer.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    return;
-  }
-  const targetY = Math.min(footer.getBoundingClientRect().top + window.scrollY, getMaxScroll());
-  animateScrollToY(targetY, 950);
-}
-
-function scrollToBooking(e) {
-  if (e) e.preventDefault();
-  if (!isDesktopScrollMode()) {
-    const bookingEl = document.getElementById('bookingBox') || document.getElementById('bookingForm') || document.getElementById('degustacije');
-    if (bookingEl) bookingEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    return;
-  }
-  scrollToSection(null, 'degustacije');
-}
-
-function navJump(e, id) {
-  closeMenu();
-  scrollToSection(e, id);
-}
-
-function detectCurrentSectionIndex() {
-  const sections = getSnapSections();
-  const probeY = window.scrollY + window.innerHeight * 0.45;
-
-  let bestIdx = 0;
-  sections.forEach((sec, i) => {
-    if (probeY >= sectionTop(sec)) {
-      bestIdx = i;
-    }
-  });
-  return bestIdx;
-}
-
-function canSectionScrollInternally(sectionEl, deltaY) {
-  if (!sectionEl) return false;
-  const rect = sectionEl.getBoundingClientRect();
-  const viewH = window.innerHeight;
-
-  // Allow internal scroll only when a section is genuinely taller than the viewport (e.g. small laptop)
-  if (rect.height > viewH + 24) {
-    if (deltaY > 0 && rect.bottom > viewH + 18) {
-      return true;
-    }
-    if (deltaY < 0 && rect.top < -18) {
-      return true;
-    }
-  }
-  return false;
-}
-
-window.addEventListener('touchmove', (e) => {
-  if (document.body.classList.contains('modal-open') && !e.target.closest('.modal')) {
-    e.preventDefault();
-  }
-}, { passive: false });
-
-window.addEventListener('wheel', (e) => {
-  if (document.body.classList.contains('modal-open')) {
-    const modal = e.target.closest('.modal');
-    if (!modal) {
-      e.preventDefault();
-      return;
-    }
-    const canScroll = modal.scrollHeight > modal.clientHeight + 1;
-    if (!canScroll) {
-      e.preventDefault();
-      return;
-    }
-    const atTop = modal.scrollTop <= 0 && e.deltaY < 0;
-    const atBottom = modal.scrollTop + modal.clientHeight >= modal.scrollHeight - 1 && e.deltaY > 0;
-    if (atTop || atBottom) {
-      e.preventDefault();
-    }
-    return;
-  }
-  // On phone/tablet, use default native scroll
-  if (!isDesktopScrollMode()) return;
-  if (e.target.closest('#terroirMap') || e.target.closest('.modal')) return;
-
-  const sections = getSnapSections();
-  if (!sections.length) return;
-
-  // Unlock gesture 120ms after wheel/trackpad events stop
-  clearTimeout(wheelQuietTimer);
-  wheelQuietTimer = setTimeout(() => {
-    wheelGestureLocked = false;
-  }, 120);
-
-  // Sync base index from actual scroll position when not mid-animation
-  const baseIdx = isSectionAnimating ? currentSectionIndex : detectCurrentSectionIndex();
-  currentSectionIndex = baseIdx;
-  const activeSection = sections[baseIdx];
-
-  if (!isSectionAnimating && canSectionScrollInternally(activeSection, e.deltaY)) {
-    wheelGestureLocked = true;
-    return;
-  }
-
-  // Block native wheel scroll so browser momentum never carries over multiple sections
-  e.preventDefault();
-
-  if (Math.abs(e.deltaY) < 4) return;
-  if (isSectionAnimating || wheelGestureLocked) return;
-
-  wheelGestureLocked = true;
-  lastStepTime = performance.now();
-
-  const dir = e.deltaY > 0 ? 1 : -1;
-  const nextIdx = Math.max(0, Math.min(sections.length - 1, baseIdx + dir));
-  if (nextIdx !== baseIdx) {
-    scrollToSectionIndex(nextIdx);
-  }
-}, { passive: false });
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    const field = document.querySelector('.airbnb-field-btn[aria-expanded="true"]');
     closeWineModal();
     closeFaqModal();
     closeMenu();
-    if (typeof closeAllAirbnbPopovers === 'function') closeAllAirbnbPopovers();
-    return;
+    closeAllAirbnbPopovers();
+    field?.focus({ preventScroll: true });
   }
-
-  if (document.body.classList.contains('modal-open')) {
-    trapModalFocus(e);
-    return;
-  }
-
-  if (!isDesktopScrollMode()) return;
-  const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-  if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-
-  if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-    const sections = getSnapSections();
-    const activeIdx = detectCurrentSectionIndex();
-    if (!canSectionScrollInternally(sections[activeIdx], 1)) {
-      e.preventDefault();
-      if (!isSectionAnimating && activeIdx < sections.length - 1) {
-        scrollToSectionIndex(activeIdx + 1);
-      }
-    }
-  } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-    const sections = getSnapSections();
-    const activeIdx = detectCurrentSectionIndex();
-    if (!canSectionScrollInternally(sections[activeIdx], -1)) {
-      e.preventDefault();
-      if (!isSectionAnimating && activeIdx > 0) {
-        scrollToSectionIndex(activeIdx - 1);
-      }
-    }
-  }
+  if (document.body.classList.contains('modal-open')) trapModalFocus(event);
 });
 
-let parallaxRafId = null;
-const parallaxCurrent = new WeakMap();
-let heroParallaxCurrent = 0;
-
-function requestParallaxFrame() {
-  if (!parallaxRafId) {
-    parallaxRafId = window.requestAnimationFrame(updateParallax);
-  }
+function updateNavigation() {
+  const section = [...document.querySelectorAll('section[data-section]')].reverse()
+    .find(el => el.getBoundingClientRect().top <= window.innerHeight * .42);
+  updateActiveDots(section?.id);
+  document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 24);
+  const pastHero = document.getElementById('domov').getBoundingClientRect().bottom < 100;
+  const booking = document.getElementById('degustacije').getBoundingClientRect().top < window.innerHeight;
+  document.getElementById('floatingActions').classList.toggle('visible', pastHero && !booking);
 }
-
-function updateParallax() {
-  parallaxRafId = null;
-  const scrollY = window.scrollY;
-  const header = document.getElementById('siteHeader');
-
-  // Keep transparent header everywhere; when scrolled, apply dark blurred backdrop so underlying text is masked.
-  if (header) {
-    header.classList.add('nav-transparent');
-    header.classList.toggle('scrolled', scrollY > 24);
-  }
-
-  // Floating sticky CTA & Back-to-Top button visibility
-  const floatingCta = document.getElementById('floatingCta');
-  const floatingOfferCta = document.getElementById('floatingOfferCta');
-  const backToTopBtn = document.getElementById('backToTopBtn');
-  const vinaEl = document.getElementById('vina');
-  const degustacijeEl = document.getElementById('degustacije');
-  if (backToTopBtn) {
-    backToTopBtn.classList.toggle('is-hidden', scrollY < window.innerHeight * 0.5);
-  }
-  if (floatingCta) {
-    const inDegustacije = degustacijeEl
-      ? degustacijeEl.getBoundingClientRect().top < window.innerHeight * 0.65
-      : false;
-    floatingCta.classList.toggle('is-hidden', inDegustacije);
-  }
-  if (floatingOfferCta) {
-    const inOrPastVina = vinaEl
-      ? vinaEl.getBoundingClientRect().top < window.innerHeight * 0.65
-      : false;
-    floatingOfferCta.classList.toggle('is-hidden', inOrPastVina);
-  }
-
-  // Disable parallax and section tracking on mobile/tablet
-  if (!isDesktopScrollMode() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const heroImg = document.querySelector('[data-parallax-hero]');
-    if (heroImg) heroImg.style.removeProperty('--hero-parallax');
-    document.querySelectorAll('.about-bg-img, .section-bg-img').forEach(img => {
-      img.style.removeProperty('--bg-parallax');
-    });
-    document.querySelectorAll('[data-parallax]').forEach(el => {
-      el.style.removeProperty('--parallax-y');
-    });
-    return;
-  }
-
-  if (!isSectionAnimating) {
-    const idx = detectCurrentSectionIndex();
-    currentSectionIndex = idx;
-    const sections = getSnapSections();
-    if (sections[idx]) {
-      updateActiveDots(sections[idx].id);
-    }
-  }
-
-  let needsMoreFrames = false;
-  const lerpFactor = 0.045;
-
-  // Hero background parallax (lerped)
-  const heroImg = document.querySelector('[data-parallax-hero]');
-  if (heroImg) {
-    const heroTarget = scrollY < window.innerHeight * 1.4 ? Math.min(55, scrollY * 0.12) : 55;
-    const diff = heroTarget - heroParallaxCurrent;
-    if (Math.abs(diff) > 0.15) {
-      heroParallaxCurrent += diff * lerpFactor;
-      needsMoreFrames = true;
-    } else {
-      heroParallaxCurrent = heroTarget;
-    }
-    heroImg.style.setProperty('--hero-parallax', `${heroParallaxCurrent.toFixed(2)}px`);
-  }
-
-  // Section background images gentle glide parallax
-  const viewH = window.innerHeight;
-  const viewportCenter = viewH / 2;
-  document.querySelectorAll('.about-bg-img, .section-bg-img').forEach(img => {
-    const sec = img.parentElement;
-    if (!sec) return;
-    const rect = sec.getBoundingClientRect();
-    const secCenter = rect.top + rect.height / 2;
-    const target = Math.max(-22, Math.min(22, (secCenter - viewportCenter) * -0.045));
-    const prev = parallaxCurrent.get(img) ?? target;
-    const diff = target - prev;
-    let next = target;
-    if (Math.abs(diff) > 0.15) {
-      next = prev + diff * lerpFactor;
-      needsMoreFrames = true;
-    }
-    parallaxCurrent.set(img, next);
-    img.style.setProperty('--bg-parallax', `${next.toFixed(2)}px`);
-  });
-
-  // Multi-element section parallax (lerped)
-  document.querySelectorAll('[data-parallax]').forEach(el => {
-    const speed = (parseFloat(el.getAttribute('data-parallax')) || 0.1) * 0.35;
-    const rect = el.getBoundingClientRect();
-    const elCenter = rect.top + rect.height / 2;
-    const distFromCenter = elCenter - viewportCenter;
-    const target = Math.max(-22, Math.min(22, distFromCenter * speed));
-    const prev = parallaxCurrent.get(el) ?? target;
-    const diff = target - prev;
-    let next = target;
-    if (Math.abs(diff) > 0.15) {
-      next = prev + diff * lerpFactor;
-      needsMoreFrames = true;
-    }
-    parallaxCurrent.set(el, next);
-    el.style.setProperty('--parallax-y', `${next.toFixed(2)}px`);
-  });
-
-  if (needsMoreFrames) {
-    requestParallaxFrame();
-  }
-}
-
-let scrollSettleTimer = null;
-
-function settleDesktopSectionIfMidway() {
-  if (!isDesktopScrollMode() || isSectionAnimating || document.body.classList.contains('modal-open')) return;
-  const sections = getSnapSections();
-  if (!sections.length) return;
-
-  const y = window.scrollY;
-  const viewH = window.innerHeight;
-
-  // Check if legitimately inside a tall section that overflows the viewport
-  for (const sec of sections) {
-    if (sec.offsetHeight > viewH + 24) {
-      const minY = sectionTop(sec);
-      const maxY = sectionTop(sec) + sec.offsetHeight - viewH;
-      if (y >= minY - 4 && y <= maxY + 4) {
-        return;
-      }
-    }
-  }
-
-  // Find nearest section top
-  let nearestIdx = 0;
-  let minDist = Infinity;
-  sections.forEach((sec, i) => {
-    const dist = Math.abs(y - snapTargetY(sec));
-    if (dist < minDist) {
-      minDist = dist;
-      nearestIdx = i;
-    }
-  });
-
-  if (minDist > 6) {
-    currentSectionIndex = nearestIdx;
-    updateActiveDots(sections[nearestIdx].id);
-    animateScrollToY(snapTargetY(sections[nearestIdx]), 700);
-  }
-}
-
-window.addEventListener('scroll', () => {
-  requestParallaxFrame();
-  if (isDesktopScrollMode()) {
-    clearTimeout(scrollSettleTimer);
-    scrollSettleTimer = setTimeout(settleDesktopSectionIfMidway, 160);
-  }
-}, { passive: true });
-
-window.addEventListener('resize', () => {
-  requestParallaxFrame();
-});
 
 function initBottomSheetSwipe(backdropId, closeFn) {
   const backdrop = document.getElementById(backdropId);
@@ -1786,6 +1378,7 @@ function getMaxScroll() {
 }
 
 function updateScrollProgress() {
+  updateNavigation();
   const maxScroll = getMaxScroll();
   const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
 
@@ -1812,42 +1405,6 @@ function updateScrollProgress() {
     const threshold = parseFloat(node.getAttribute('data-threshold') || '0');
     node.classList.toggle('is-bloomed', prefersReduced || tipRatio >= threshold);
   });
-}
-
-function initScrollReveals() {
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const targets = document.querySelectorAll(
-    '.about-grid > div, .terroir-text, .terroir-card, .wines-header, .wine-card, .tastings-grid > div, .tasting-tier'
-  );
-  if (!targets.length) return;
-
-  targets.forEach((el) => {
-    el.classList.add('reveal-item');
-    if (el.classList.contains('wine-card')) {
-      const idx = Array.from(el.parentElement.children).indexOf(el);
-      el.style.setProperty('--reveal-delay', `${Math.max(0, idx) * 70}ms`);
-    } else if (el.classList.contains('tasting-tier')) {
-      const tiers = Array.from(el.parentElement.querySelectorAll('.tasting-tier'));
-      const idx = tiers.indexOf(el);
-      el.style.setProperty('--reveal-delay', `${Math.max(0, idx) * 70}ms`);
-    }
-  });
-
-  if (prefersReduced || !('IntersectionObserver' in window)) {
-    targets.forEach((el) => el.classList.add('is-visible'));
-    return;
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
-
-  targets.forEach((el) => observer.observe(el));
 }
 
 window.addEventListener('scroll', updateScrollProgress, { passive: true });
@@ -1903,6 +1460,7 @@ function syncAirbnbSelects() {
         selectEl.dispatchEvent(new Event('change', { bubbles: true }));
         syncAirbnbSelects();
         closeAllAirbnbPopovers();
+        btn.focus({ preventScroll: true });
       });
     });
   });
@@ -1911,6 +1469,8 @@ function syncAirbnbSelects() {
 function positionAirbnbPopover(btn, popover) {
   if (!btn || !popover) return;
   const btnRect = btn.getBoundingClientRect();
+  const overflow = btnRect.left + popover.offsetWidth + 12 - innerWidth;
+  popover.style.left = `${-Math.max(0, overflow)}px`;
   const popHeight = popover.offsetHeight || 320;
   const footer = document.querySelector('.integrated-footer');
   const bottomLimit = footer
@@ -2081,6 +1641,7 @@ function selectAirbnbDate(iso) {
   setFieldError(document.getElementById('bDateBtn'), document.getElementById('bDateError'), '');
   syncAirbnbDateDisplay();
   closeAllAirbnbPopovers();
+  document.getElementById('bDateBtn').focus({ preventScroll: true });
 }
 
 function openAirbnbCalendar() {
@@ -2114,65 +1675,22 @@ function initAirbnbDatePicker() {
 document.addEventListener('click', () => closeAllAirbnbPopovers());
 
 window.addEventListener('DOMContentLoaded', () => {
-  currentSectionIndex = detectCurrentSectionIndex();
-  const params = new URLSearchParams(window.location.search);
-  const urlLang = params.get('lang');
-  if (urlLang && ['sl', 'en', 'it'].includes(urlLang)) {
-    setLang(urlLang);
+  const urlLang = new URLSearchParams(location.search).get('lang');
+  if (['sl', 'en', 'it'].includes(urlLang) && currentLang !== urlLang) {
+    const link = document.querySelector(`.lang-switch [hreflang="${urlLang}"]`);
+    location.replace(link.href + location.hash);
+    return;
   }
-  updateQtyUI();
+  setLang(currentLang);
+  document.querySelector('.notice-link').addEventListener('click', () => {
+    document.getElementById('privacyNotice').open = true;
+  });
   initAirbnbSelects();
   initAirbnbDatePicker();
   syncFormRequirements();
-  initTurnstileIfConfigured();
   initBookingForm();
   initBottomSheetSwipe('wineModal', closeWineModal);
   initBottomSheetSwipe('faqModal', closeFaqModal);
-  initScrollReveals();
   updateScrollProgress();
 
-  const terroirEl = document.getElementById('terroir');
-  if (terroirEl && 'IntersectionObserver' in window) {
-    const mapObserver = new IntersectionObserver((entries) => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        initTerroirMap();
-        mapObserver.disconnect();
-      }
-    }, { rootMargin: '400px 0px' });
-    mapObserver.observe(terroirEl);
-  } else {
-    initTerroirMap();
-  }
-
-  updateParallax();
 });
-const VINE_STEM_TOP_UNITS = 110;
-const VINE_STEM_VIEWBOX_H = 4000;
-const VINE_HERO_BRANCH_BASE_Y = 114;
-const VINE_DESKTOP_MIN_WIDTH = 961;
-const VINE_HERO_EXTRA_DROP_PX = 20;
-
-function alignHeroVineCluster() {
-  const hero = document.querySelector('.vine-hero-cluster');
-  const stemSvg = document.querySelector('#vineScrollOverlay .vine-stem-svg');
-  if (!hero || !stemSvg) return;
-  if (window.innerWidth < VINE_DESKTOP_MIN_WIDTH) {
-    hero.style.top = '';
-    return;
-  }
-  const stemHeight = stemSvg.getBoundingClientRect().height;
-  const stemTopPx = (VINE_STEM_TOP_UNITS * stemHeight) / VINE_STEM_VIEWBOX_H;
-  hero.style.top = `${Math.round(stemTopPx - VINE_HERO_BRANCH_BASE_Y + VINE_HERO_EXTRA_DROP_PX)}px`;
-}
-
-function observeHeroVineAlignment() {
-  const stemSvg = document.querySelector('#vineScrollOverlay .vine-stem-svg');
-  if (!stemSvg || !('ResizeObserver' in window)) return;
-  new ResizeObserver(alignHeroVineCluster).observe(stemSvg);
-}
-
-window.addEventListener('load', () => {
-  alignHeroVineCluster();
-  observeHeroVineAlignment();
-});
-window.addEventListener('resize', alignHeroVineCluster, { passive: true });

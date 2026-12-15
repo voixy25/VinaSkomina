@@ -1,0 +1,123 @@
+/* Vina Skomina · controls on the straw label: map, booking form, pickers, status stamps, modal. */
+
+/* Map */
+.map-card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2); margin-bottom: var(--s-3); }
+.map-card-header h3 { font-size: var(--fs-1); }
+.map-layer-switch { display: inline-flex; border: 1.5px solid var(--green); }
+.map-layer-switch button { min-height: 44px; padding: 0 0.9rem; border: 0; background: transparent; color: var(--green); font: 600 var(--fs-0) var(--text); cursor: pointer; }
+.map-layer-switch button + button { border-left: 1.5px solid var(--green); }
+.map-layer-switch button.active { background: var(--green); color: var(--straw); }
+.map-loc-pills { display: flex; flex-wrap: wrap; gap: var(--s-1); margin-bottom: var(--s-3); }
+.map-pill { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0 0.85rem; border: 1px solid var(--hairline); background: transparent; color: var(--ink); font: 500 var(--fs-0) var(--text); cursor: pointer; }
+.map-pill.active { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); color: var(--green); font-weight: 700; }
+.pin-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.pin-house { background: #b84a27; }
+.pin-lower { background: #2e7d47; }
+.pin-upper { background: #d49b27; }
+.google-map-wrap { position: relative; width: 100%; height: 320px; overflow: hidden; border: 1.5px solid var(--green); background: #e7dca6; }
+.terroir-map { position: absolute; inset: 0; }
+.map-placeholder { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: var(--s-3); padding: var(--s-4); text-align: center; background: var(--straw-hi) var(--paper); background-size: 240px; }
+.map-placeholder p { margin: 0; font-size: var(--fs-0); color: var(--ink-soft); max-width: 36ch; }
+.map-card-footer { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-2); }
+.map-ext-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--green); font-weight: 600; font-size: var(--fs-0); }
+.custom-map-pin-container { background: none; border: 0; }
+.custom-map-pin { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.55rem; background: var(--straw-hi); border: 1.5px solid var(--green); color: var(--green); font: 700 0.78rem/1.2 var(--text); white-space: nowrap; transform: translate(-50%, -100%); box-shadow: 0 4px 10px -4px rgba(23, 38, 27, 0.5); }
+.custom-map-pin .pin-badge { width: 9px; height: 9px; border-radius: 50%; }
+.leaflet-popup-content-wrapper { border-radius: var(--radius); background: var(--straw-hi); color: var(--ink); }
+.leaflet-popup-content { margin: 0.7rem 0.9rem; font-family: var(--text); }
+
+/* Booking form */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.form-grid + .form-grid { margin-top: var(--s-3); }
+.notice-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--s-2); }
+.form-group { display: grid; gap: 0.35rem; min-width: 0; }
+.form-group.full { grid-column: 1 / -1; }
+label { font-weight: 600; font-size: var(--fs-0); color: var(--green); }
+input, select, textarea { width: 100%; min-height: 48px; padding: 0.6rem 0.8rem; border: 1.5px solid var(--green); border-radius: var(--radius); background: var(--straw-hi); color: var(--ink); font: 400 var(--fs-1)/1.4 var(--text); }
+textarea { min-height: 110px; resize: vertical; }
+textarea::placeholder, input::placeholder { color: #5a6450; }
+select { appearance: none; cursor: pointer; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--vermilion); outline-offset: 1px; }
+.sr-only-input { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; pointer-events: none; }
+.booking-trust-note { margin: var(--s-2) 0 0; font-size: 0.92rem; color: var(--ink-soft); }
+.turnstile-slot { min-height: 65px; }
+.turnstile-slot:empty { min-height: 0; }
+.field-error { margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--vermilion-deep); }
+.field-error:empty { display: none; }
+
+/* Custom select and date fields */
+.airbnb-select, .airbnb-date { position: relative; width: 100%; }
+.airbnb-field-btn { width: 100%; min-height: 48px; padding: 0.55rem 0.8rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; border: 1.5px solid var(--green); border-radius: var(--radius); background: var(--straw-hi); color: var(--ink); font: 400 var(--fs-1)/1.3 var(--text); text-align: left; cursor: pointer; }
+.airbnb-field-btn[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--green); }
+.airbnb-field-btn[aria-invalid="true"] { border-color: var(--vermilion); box-shadow: inset 0 0 0 1px var(--vermilion); }
+.airbnb-field-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.airbnb-field-value.is-placeholder { color: #5a6450; }
+.airbnb-date-inner { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.airbnb-date-inner svg { flex: none; color: var(--green); }
+.airbnb-chevron { flex: none; color: var(--green); transition: transform 160ms var(--ease-out); }
+.airbnb-field-btn[aria-expanded="true"] .airbnb-chevron { transform: rotate(180deg); }
+.airbnb-popover { position: absolute; top: calc(100% + 6px); left: 0; z-index: 90; background: var(--straw-hi) var(--paper); background-size: 240px; border: 1.5px solid var(--green); box-shadow: 0 18px 40px -18px rgba(23, 38, 27, 0.55); transform-origin: top center; opacity: 0; visibility: hidden; transform: translateY(-4px); pointer-events: none; transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out), visibility 150ms; }
+.airbnb-popover.open-up { top: auto; bottom: calc(100% + 6px); transform-origin: bottom center; transform: translateY(4px); }
+.airbnb-popover.open { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+.airbnb-select-menu { width: 100%; padding: 0.3rem; display: flex; flex-direction: column; gap: 0.1rem; }
+.airbnb-select-option { width: 100%; min-height: 44px; padding: 0.5rem 0.7rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; border: 0; background: transparent; color: var(--ink); font: 400 var(--fs-1) var(--text); text-align: left; cursor: pointer; }
+.airbnb-select-option.selected { color: var(--green); font-weight: 700; }
+.airbnb-select-check { opacity: 0; color: var(--green); }
+.airbnb-select-option.selected .airbnb-select-check { opacity: 1; }
+
+/* Calendar */
+.airbnb-calendar { width: min(356px, calc(100vw - 2.5rem)); padding: 0.85rem; }
+.airbnb-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+.airbnb-cal-title { font: 700 var(--fs-1) var(--display); color: var(--green); text-transform: capitalize; }
+.airbnb-cal-nav { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--hairline); background: transparent; color: var(--green); cursor: pointer; }
+.airbnb-cal-nav:disabled { opacity: 0.3; cursor: default; }
+.airbnb-cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 0.25rem; }
+.airbnb-cal-weekdays span { text-align: center; font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; }
+.airbnb-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); width: 100%; gap: 2px; }
+.airbnb-cal-day { width: 100%; aspect-ratio: 1; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; background: transparent; color: var(--ink); font: 500 0.95rem var(--text); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 120ms var(--ease-out); }
+.airbnb-cal-day.is-today:not(.selected) { border-color: var(--green); }
+.airbnb-cal-day.selected { background: var(--green); color: var(--straw); font-weight: 700; }
+.airbnb-cal-day:disabled { opacity: 0.32; cursor: default; }
+.airbnb-cal-footer { display: flex; justify-content: space-between; gap: var(--s-2); margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--hairline); }
+.airbnb-cal-action { min-height: 44px; padding: 0 0.6rem; border: 0; background: transparent; color: var(--vermilion-deep); font: 600 var(--fs-0) var(--text); text-decoration: underline; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) {
+  .airbnb-select-option:hover, .airbnb-cal-day:hover:not(:disabled):not(.selected), .airbnb-cal-nav:hover:not(:disabled), .map-pill:hover { background: rgba(30, 61, 39, 0.08); }
+  .airbnb-field-btn:hover { box-shadow: inset 0 0 0 1px var(--green); }
+  .modal-close:hover { background: rgba(30, 61, 39, 0.08); }
+  .map-ext-link:hover { text-decoration-thickness: 2px; }
+}
+
+/* Form status: a rubber stamp on the label */
+.form-status { margin-top: var(--s-3); padding: 0.7rem 0.9rem; border: 2px solid currentColor; font-weight: 600; transform: rotate(-1deg); }
+.form-status:empty { display: none; }
+.form-status.is-success { color: var(--green); background: rgba(30, 61, 39, 0.06); }
+.form-status.is-error { color: var(--vermilion-deep); background: rgba(194, 59, 36, 0.06); }
+.form-status.is-error a { color: inherit; text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .form-status:not(:empty) { animation: stamp 420ms var(--ease-out) both; }
+}
+
+/* Modal */
+html.modal-open, body.modal-open { overflow: hidden; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 1rem; background: rgba(23, 38, 27, 0.62); overscroll-behavior: none; touch-action: pan-y; }
+.modal-backdrop.open { display: flex; }
+.modal { position: relative; width: 100%; max-width: 620px; max-height: 88svh; overflow-y: auto; padding: clamp(1.75rem, 4vw, 2.5rem); background: var(--straw-hi) var(--paper); background-size: 240px; color: var(--ink); border: 1.5px solid var(--green); outline: 1px solid var(--green); outline-offset: -8px; box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.6); overscroll-behavior: contain; }
+.modal #mDesc { color: var(--ink-soft); }
+.modal h3 { font-size: var(--fs-3); margin-bottom: var(--s-3); padding-right: 2.5rem; }
+.modal-close { position: absolute; top: 0.9rem; right: 0.9rem; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; color: var(--green); cursor: pointer; }
+.modal-split { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--s-4); margin-top: var(--s-4); }
+.modal-col { min-width: 0; }
+.modal-col-divider { width: 1px; background: var(--hairline); }
+.modal-col-heading { margin: 0 0 0.4rem; font-weight: 700; color: var(--green); font-size: var(--fs-0); }
+.modal-specs { display: grid; }
+.spec-row { display: flex; justify-content: space-between; gap: var(--s-2); padding: 0.45rem 0; border-top: 1px solid var(--hairline); font-size: var(--fs-0); }
+.spec-row span:first-child { color: var(--ink-soft); }
+.spec-row span:last-child { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.modal-qty-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-top: var(--s-3); color: var(--green); }
+.modal-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
+@media (max-width: 720px) {
+  .modal-split { grid-template-columns: 1fr; }
+  .modal-col-divider { display: none; }
+  .form-grid { grid-template-columns: 1fr; }
+  .airbnb-calendar { width: 100%; }
+}

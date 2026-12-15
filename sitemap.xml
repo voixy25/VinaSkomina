@@ -1,27 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://vina.skomina.si/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <xhtml:link rel="alternate" hreflang="sl" href="https://vina.skomina.si/sl/degustacija-vin/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vina.skomina.si/en/wine-tasting-vipava-valley/" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://vina.skomina.si/it/degustazione-vini-valle-vipava/" />
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://vina.skomina.si/sl/degustacija-vin/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://vina.skomina.si/en/wine-tasting-vipava-valley/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://vina.skomina.si/it/degustazione-vini-valle-vipava/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <priority>0.9</priority>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://vina.skomina.si/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://vina.skomina.si/en/wine-tasting-vipava-valley/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://vina.skomina.si/it/degustazione-vini-valle-vipava/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://vina.skomina.si/blog/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://vina.skomina.si/blog/vinograda-flis-kras/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://vina.skomina.si/blog/malvazija-rebula-vitovska-grganja/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://vina.skomina.si/blog/degustacija-vin-vipavska-dolina/</loc><lastmod>2026-12-15</lastmod></url>
 </urlset>
