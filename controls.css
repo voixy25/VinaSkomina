@@ -23,6 +23,8 @@
 .map-placeholder p { margin: 0; font-size: var(--fs-0); color: var(--ink-soft); max-width: 36ch; }
 .map-card-footer { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-2); }
 .map-ext-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--green); font-weight: 600; font-size: var(--fs-0); }
+/* Apple Maps only where it can open: phones and tablets, not desktop browsers */
+@media (hover: hover) and (pointer: fine) { .map-ext-link-apple { display: none; } }
 .custom-map-pin-container { background: none; border: 0; }
 .custom-map-pin { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.55rem; background: var(--straw-hi); border: 1.5px solid var(--green); color: var(--green); font: 700 0.78rem/1.2 var(--text); white-space: nowrap; transform: translate(-50%, -100%); box-shadow: 0 4px 10px -4px rgba(23, 38, 27, 0.5); }
 .custom-map-pin .pin-badge { width: 9px; height: 9px; border-radius: 50%; }
