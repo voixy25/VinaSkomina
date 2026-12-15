@@ -244,7 +244,7 @@
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
   <meta name="theme-color" content="#f2e8b9" />
   <link rel="stylesheet" href="/styles.css?v=20261215d" />
-  <link rel="stylesheet" href="/controls.css?v=20261215d" />
+  <link rel="stylesheet" href="/controls.css?v=20261215e" />
 </head>
 <body>
   <a class="skip" href="#main" data-sl="Preskoči na vsebino" data-en="Skip to content" data-it="Vai al contenuto">Skip to content</a>
@@ -569,10 +569,10 @@
               <textarea rows="2" id="bNotes" name="notes" placeholder="E.g. House White Blend, 5 L..." data-ph-sl="Npr. Bela zvrst, 5 L..." data-ph-en="E.g. House White Blend, 5 L..." data-ph-it="Es. Uvaggio Bianco, 5 L..."></textarea>
             </div>
           </div>
-          <div id="meatChoices" hidden>
-            <button type="button" data-sl="Pršut" data-en="Prosciutto" data-it="Prosciutto">Prosciutto</button>
-            <button type="button" data-sl="Šalam" data-en="Salami" data-it="Salame">Salami</button>
-            <button type="button" data-sl="Panceta" data-en="Pancetta" data-it="Pancetta">Pancetta</button>
+          <div id="meatChoices" role="group" aria-label="Add cured meats to the order" data-aria-sl="Dodaj suhomesnine v naročilo" data-aria-en="Add cured meats to the order" data-aria-it="Aggiungi salumi all&#x27;ordine" hidden>
+            <button type="button" aria-pressed="false" data-sl="Pršut" data-en="Prosciutto" data-it="Prosciutto">Prosciutto</button>
+            <button type="button" aria-pressed="false" data-sl="Šalam" data-en="Salami" data-it="Salame">Salami</button>
+            <button type="button" aria-pressed="false" data-sl="Panceta" data-en="Pancetta" data-it="Pancetta">Pancetta</button>
           </div>
           <a class="notice-link" href="#privacyNotice" data-sl="Kako obdelujemo vaše podatke" data-en="How we use your data" data-it="Come utilizziamo i vostri dati">How we use your data</a>
           <div id="turnstile-widget" class="turnstile-slot" data-turnstile-sitekey="0x4AAAAAAGKedhouu-wiN_vN" data-turnstile-action="booking"></div>
@@ -663,6 +663,6 @@
     </div>
   </div>
   <script src="/vendor/leaflet/leaflet.js" defer></script>
-  <script src="/script.js?v=20261215d" defer></script>
+  <script src="/script.js?v=20261215e" defer></script>
 </body>
 </html>

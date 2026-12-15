@@ -748,7 +748,7 @@ function initTurnstileIfConfigured() {
       sitekey: sitekey,
       action: action,
       theme: 'light',
-      size: slot.clientWidth < 300 ? 'compact' : 'normal',
+      size: slot.clientWidth < 300 ? 'compact' : 'flexible',
       callback: function (token) {
         turnstileToken = token || '';
       },
@@ -819,9 +819,19 @@ function initBookingForm() {
     const choice = event.target.closest('button');
     if (!choice) return;
     const notes = document.getElementById('bNotes');
-    const label = choice.textContent;
-    if (!notes.value.includes(label)) notes.value = [notes.value.trim(), label].filter(Boolean).join(', ');
+    const label = choice.textContent.trim();
+    const items = notes.value.split(',').map(item => item.trim()).filter(Boolean);
+    const next = items.includes(label) ? items.filter(item => item !== label) : [...items, label];
+    notes.value = next.join(', ');
+    syncMeatChoices();
+  });
+  document.getElementById('bNotes').addEventListener('input', syncMeatChoices);
+}
 
+function syncMeatChoices() {
+  const items = document.getElementById('bNotes').value.split(',').map(item => item.trim());
+  document.querySelectorAll('#meatChoices button').forEach(button => {
+    button.setAttribute('aria-pressed', String(items.includes(button.textContent.trim())));
   });
 }
 
@@ -840,6 +850,7 @@ async function handleBooking(e) {
   const honey = (document.getElementById('bHoney')?.value || '').trim();
   if (honey) {
     form.reset();
+    syncMeatChoices();
     clearAllFieldErrors();
     wineQty = 1;
     updateQtyUI();
@@ -979,6 +990,7 @@ async function handleBooking(e) {
     }
 
     form.reset();
+    syncMeatChoices();
     clearAllFieldErrors();
     wineQty = 1;
     updateQtyUI();
