@@ -243,8 +243,8 @@
   <link rel="preload" href="/assets/plates/vineyard-band.webp" as="image" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
   <meta name="theme-color" content="#f2e8b9" />
-  <link rel="stylesheet" href="/styles.css?v=20261215e" />
-  <link rel="stylesheet" href="/controls.css?v=20261215f" />
+  <link rel="stylesheet" href="/styles.css?v=20261215f" />
+  <link rel="stylesheet" href="/controls.css?v=20261215g" />
 </head>
 <body>
   <a class="skip" href="#main" data-sl="Preskoči na vsebino" data-en="Skip to content" data-it="Vai al contenuto">Skip to content</a>
@@ -633,7 +633,8 @@
   <div class="modal-backdrop" id="wineModal" onclick="if(event.target===this) closeWineModal()">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
       <button type="button" class="modal-close" onclick="closeWineModal()" aria-label="Close" data-aria-sl="Zapri" data-aria-en="Close" data-aria-it="Chiudi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <h3 id="mTitle" data-sl="Hišna bela zvrst" data-en="House white blend" data-it="Bianco della casa">House white blend</h3>
+      <div class="modal-body">
+      <h3 id="mTitle" data-sl="Hišna bela zvrst" data-en="House white blend" data-it="Bianco della casa">House white blend</h3>
       <p id="mDesc"></p>
       <div class="modal-split">
         <div class="modal-col">
@@ -660,9 +661,10 @@
         <button type="button" class="btn btn-primary" id="mOrderBtn" data-sl="Povpraševanje za nakup" data-en="Order inquiry" data-it="Richiesta d&#x27;ordine">Order inquiry</button>
         <a href="#degustacije" class="btn btn-outline" onclick="closeWineModal(); scrollToBooking(event)" data-sl="Rezerviraj obisk" data-en="Book a visit" data-it="Prenota una visita">Book a visit</a>
       </div>
+      </div>
     </div>
   </div>
   <script src="/vendor/leaflet/leaflet.js" defer></script>
-  <script src="/script.js?v=20261215e" defer></script>
+  <script src="/script.js?v=20261215f" defer></script>
 </body>
 </html>

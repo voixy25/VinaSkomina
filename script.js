@@ -1215,6 +1215,7 @@ function setMapLayer(mode) {
   const btnMap = document.getElementById('btnLayerMap');
   if (btnSat) btnSat.classList.toggle('active', mode === 'sat');
   if (btnMap) btnMap.classList.toggle('active', mode === 'map');
+  terroirMap.getContainer().classList.toggle('is-road', mode === 'map');
 
   if (mode === 'sat') {
     if (terroirMap.hasLayer(googleRoadLayer)) terroirMap.removeLayer(googleRoadLayer);
@@ -1310,6 +1311,7 @@ function initBottomSheetSwipe(backdropId, closeFn) {
   const backdrop = document.getElementById(backdropId);
   const modal = backdrop ? backdrop.querySelector('.modal') : null;
   if (!backdrop || !modal) return;
+  const scroller = modal.querySelector('.modal-body') || modal;
 
   let startY = 0;
   let startTime = 0;
@@ -1322,7 +1324,7 @@ function initBottomSheetSwipe(backdropId, closeFn) {
     const touch = e.touches[0];
     const rect = modal.getBoundingClientRect();
     startedNearTop = (touch.clientY - rect.top) <= 56;
-    if (!startedNearTop && modal.scrollTop > 0) return;
+    if (!startedNearTop && scroller.scrollTop > 0) return;
     startY = touch.clientY;
     startTime = Date.now();
     currentDeltaY = 0;
@@ -1339,7 +1341,7 @@ function initBottomSheetSwipe(backdropId, closeFn) {
       }
       return;
     }
-    if (!startedNearTop && modal.scrollTop > 0) return;
+    if (!startedNearTop && scroller.scrollTop > 0) return;
 
     isDragging = true;
     currentDeltaY = dy;
@@ -1489,9 +1491,17 @@ function positionAirbnbPopover(btn, popover) {
     ? Math.min(window.innerHeight - 12, footer.getBoundingClientRect().top - 8)
     : (window.innerHeight - 12);
   const spaceBelow = bottomLimit - btnRect.bottom;
-  const spaceAbove = btnRect.top - 72;
-  const shouldOpenUp = spaceBelow < popHeight && spaceAbove > spaceBelow;
+  const header = document.getElementById('siteHeader');
+  const topLimit = header ? Math.max(0, header.getBoundingClientRect().bottom) + 8 : 72;
+  const spaceAbove = btnRect.top - topLimit;
+  // Flip up only when the whole popover fits there; otherwise open down and let the page scroll.
+  const shouldOpenUp = spaceBelow < popHeight && spaceAbove >= popHeight;
   popover.classList.toggle('open-up', shouldOpenUp);
+  const hiddenBelow = btnRect.bottom + 6 + popHeight - bottomLimit;
+  if (!shouldOpenUp && hiddenBelow > 0) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollBy({ top: Math.min(hiddenBelow, Math.max(0, btnRect.top - topLimit)), behavior: reduce ? 'auto' : 'smooth' });
+  }
 }
 
 function initAirbnbSelects() {

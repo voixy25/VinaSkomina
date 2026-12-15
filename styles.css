@@ -289,4 +289,6 @@ button, .btn { touch-action: manipulation; font: inherit; }
   .terroir-band img { aspect-ratio: 4 / 3; }
   .ticket, .contents > div { grid-template-columns: 1fr; gap: 0.1rem; }
   .tier h3 { padding-right: 0; padding-top: 2.6rem; }
+  .footer-legal { flex-direction: column; align-items: flex-start; gap: 0; }
+  .footer-legal > span { min-height: 44px; display: inline-flex; align-items: center; }
 }
