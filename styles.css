@@ -125,8 +125,8 @@ button, .btn { touch-action: manipulation; font: inherit; }
 @keyframes drop { from { transform: translateY(-100%); } to { transform: none; } }
 
 /* Hero: the first viewport is one framed label */
-.hero { padding: var(--s-3) var(--gutter) var(--s-6); }
-.hero-label { display: flex; flex-direction: column; align-items: center; max-width: 1400px; margin-inline: auto; padding: clamp(2.25rem, 6vw, 3.5rem) clamp(1rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 2rem); text-align: center; }
+.hero { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h) - 7px); padding: var(--s-3) var(--gutter) var(--s-6); }
+.hero-label { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 1400px; margin-inline: auto; padding: clamp(2.25rem, 6vw, 3.5rem) clamp(1rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 2rem); text-align: center; }
 .hero h1 { font-size: clamp(2.1rem, 1rem + 2.5vw, 3.5rem); line-height: 1.12; }
 .label-sub { margin: var(--s-3) 0 0; font-size: clamp(1.1rem, 0.95rem + 0.35vw, 1.3rem); line-height: 1.4; color: var(--ink); max-width: none; }
 .dot { padding-inline: 0.55em; }
@@ -138,18 +138,19 @@ button, .btn { touch-action: manipulation; font: inherit; }
 .offer-facts .dot { padding-inline: 0.45em; }
 .offer-price { display: inline-block; }
 .offer-item .text-link { min-height: 26px; font-weight: 400; }
-.hero-actions { display: flex; justify-content: center; margin-top: var(--s-5); }
+.hero-label > h1 { margin-top: auto; }
+.hero-actions { display: flex; justify-content: center; margin-top: var(--s-5); margin-bottom: auto; }
 .hero-actions .btn { min-height: 56px; padding-inline: 1.8rem; font-weight: 400; font-size: clamp(1.1rem, 1rem + 0.3vw, 1.3rem); }
 .vineyard-band { align-self: stretch; margin: var(--s-6) 0 0; }
 .vineyard-band img { width: 100%; height: clamp(150px, calc(20.11 * var(--u)), 260px); object-fit: cover; }
 @media (min-width: 1081px) and (min-height: 700px) {
-  .hero { height: calc(94.18 * var(--u)); padding: calc(2.38 * var(--u)) 1.34vw 0; }
-  .hero-label { height: calc(89.42 * var(--u)); max-width: none; padding: calc(17.2 * var(--u)) 2.83vw calc(5.02 * var(--u)); }
+  .hero { height: 100svh; min-height: 0; padding: calc(2.38 * var(--u)) 1.34vw calc(2.38 * var(--u)); }
+  .hero-label { flex: 1 1 auto; height: auto; max-width: none; padding: calc(17.2 * var(--u)) 2.83vw calc(5.02 * var(--u)); }
   .label-sub { margin-top: calc(1.6 * var(--u)); }
   .offer { width: 55.65vw; height: calc(15.61 * var(--u)); margin-top: calc(3.17 * var(--u)); }
   .hero-actions { margin-top: calc(3.2 * var(--u)); }
   .hero-actions .btn { width: 18.75vw; height: calc(6.88 * var(--u)); min-height: 48px; }
-  .vineyard-band { margin-top: auto; }
+  .vineyard-band { margin-top: calc(3.2 * var(--u)); }
   .vineyard-band img { height: calc(20.11 * var(--u)); }
 }
 @media (prefers-reduced-motion: no-preference) {
