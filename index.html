@@ -243,8 +243,8 @@
   <link rel="preload" href="/assets/plates/vineyard-band.webp" as="image" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
   <meta name="theme-color" content="#f2e8b9" />
-  <link rel="stylesheet" href="/styles.css?v=20261215f" />
-  <link rel="stylesheet" href="/controls.css?v=20261215g" />
+  <link rel="stylesheet" href="/styles.css?v=20261215h" />
+  <link rel="stylesheet" href="/controls.css?v=20261215i" />
 </head>
 <body>
   <a class="skip" href="#main" data-sl="Preskoči na vsebino" data-en="Skip to content" data-it="Vai al contenuto">Preskoči na vsebino</a>
@@ -577,12 +577,7 @@
           <a class="notice-link" href="#privacyNotice" data-sl="Kako obdelujemo vaše podatke" data-en="How we use your data" data-it="Come utilizziamo i vostri dati">Kako obdelujemo vaše podatke</a>
           <div id="turnstile-widget" class="turnstile-slot" data-turnstile-sitekey="0x4AAAAAAGKedhouu-wiN_vN" data-turnstile-action="booking"></div>
           <button type="submit" id="bookingSubmitBtn" class="btn btn-primary" style="width: 100%; margin-top: 0.65rem;" data-sl="Pošlji povpraševanje" data-en="Send Request" data-it="Invia richiesta">Pošlji povpraševanje</button>
-          <p class="booking-trust-note"
-             data-sl="Odgovorimo v 24 urah · Brezplačna odpoved do 24h prej"
-             data-en="Reply within 24h · Free cancellation up to 24h before"
-             data-it="Risposta entro 24 ore · Cancellazione gratuita fino a 24h prima">
-            Odgovorimo v 24 urah · Brezplačna odpoved do 24h prej
-          </p>
+          <p class="booking-trust-note"><span data-sl="Odgovorimo v 24 urah" data-en="Reply within 24h" data-it="Risposta entro 24 ore">Odgovorimo v 24 urah</span> <span class="dot" aria-hidden="true">·</span> <span data-sl="Brezplačna odpoved do 24h prej" data-en="Free cancellation up to 24h before" data-it="Cancellazione gratuita fino a 24h prima">Brezplačna odpoved do 24h prej</span></p>
           <div class="form-status" id="bookingSuccess" role="status" aria-live="polite"></div>
         </form>
           <div class="booking-phone-callout">
@@ -618,15 +613,19 @@
         <a href="mailto:info@skomina.si">info@skomina.si</a>
         <span data-sl="Obiski po predhodnem dogovoru" data-en="Visits by prior arrangement" data-it="Visite su prenotazione">Obiski po predhodnem dogovoru</span>
       </address>
-      <details id="privacyNotice">
-        <summary data-sl="Zasebnost" data-en="Privacy" data-it="Privacy">Zasebnost</summary>
-        <p data-sl="Vina Skomina, Oševljek 14, 5292 Renče, uporablja vaše ime, e-pošto in podatke o obisku ali naročilu za odgovor in dogovor o obisku ali prevzemu. Telefon in opombe niso obvezni." data-en="Vina Skomina, Oševljek 14, 5292 Renče, uses your name, email and visit or order details to reply and arrange your visit or collection. Phone and notes are optional." data-it="Vina Skomina, Oševljek 14, 5292 Renče, utilizza nome, email e dati sulla visita o ordine per rispondere e concordare la visita o il ritiro. Telefono e note sono facoltativi.">Vina Skomina, Oševljek 14, 5292 Renče, uporablja vaše ime, e-pošto in podatke o obisku ali naročilu za odgovor in dogovor o obisku ali prevzemu. Telefon in opombe niso obvezni.</p>
-        <p data-sl="FormSubmit nam posreduje povpraševanje po e-pošti. Cloudflare Turnstile ob uporabi obrazca preverja promet zaradi zaščite pred neželenimi sporočili. Ko naložite zemljevid, Google prejme vaš naslov IP. Za dostop, popravek ali izbris podatkov pišite na info@skomina.si." data-en="FormSubmit forwards your enquiry by email. Cloudflare Turnstile checks requests for spam when you use the form. Google receives your IP address when you load the map. Email info@skomina.si to access, correct or delete your data." data-it="FormSubmit ci inoltra la richiesta via email. Cloudflare Turnstile verifica il traffico del modulo per prevenire lo spam. Google riceve il vostro indirizzo IP quando caricate la mappa. Per accedere, correggere o eliminare i dati scrivete a info@skomina.si.">FormSubmit nam posreduje povpraševanje po e-pošti. Cloudflare Turnstile ob uporabi obrazca preverja promet zaradi zaščite pred neželenimi sporočili. Ko naložite zemljevid, Google prejme vaš naslov IP. Za dostop, popravek ali izbris podatkov pišite na info@skomina.si.</p>
-      </details>
       <div class="footer-legal">
-        <span data-sl="© 2026 Vina Skomina" data-en="© 2026 Vina Skomina" data-it="© 2026 Vina Skomina">© 2026 Vina Skomina</span>
-        <a href="/blog/">Blog</a>
-        <a href="https://portfolio.skomina.si/" data-sl="Izdelava strani: Domen Skomina" data-en="Website by Domen Skomina" data-it="Sito web: Domen Skomina">Izdelava strani: Domen Skomina</a>
+        <div class="footer-legal-top">
+          <details id="privacyNotice">
+            <summary data-sl="Zasebnost" data-en="Privacy" data-it="Privacy">Zasebnost</summary>
+            <p data-sl="Vina Skomina, Oševljek 14, 5292 Renče, uporablja vaše ime, e-pošto in podatke o obisku ali naročilu za odgovor in dogovor o obisku ali prevzemu. Telefon in opombe niso obvezni." data-en="Vina Skomina, Oševljek 14, 5292 Renče, uses your name, email and visit or order details to reply and arrange your visit or collection. Phone and notes are optional." data-it="Vina Skomina, Oševljek 14, 5292 Renče, utilizza nome, email e dati sulla visita o ordine per rispondere e concordare la visita o il ritiro. Telefono e note sono facoltativi.">Vina Skomina, Oševljek 14, 5292 Renče, uporablja vaše ime, e-pošto in podatke o obisku ali naročilu za odgovor in dogovor o obisku ali prevzemu. Telefon in opombe niso obvezni.</p>
+            <p data-sl="FormSubmit nam posreduje povpraševanje po e-pošti. Cloudflare Turnstile ob uporabi obrazca preverja promet zaradi zaščite pred neželenimi sporočili. Ko naložite zemljevid, Google prejme vaš naslov IP. Za dostop, popravek ali izbris podatkov pišite na info@skomina.si." data-en="FormSubmit forwards your enquiry by email. Cloudflare Turnstile checks requests for spam when you use the form. Google receives your IP address when you load the map. Email info@skomina.si to access, correct or delete your data." data-it="FormSubmit ci inoltra la richiesta via email. Cloudflare Turnstile verifica il traffico del modulo per prevenire lo spam. Google riceve il vostro indirizzo IP quando caricate la mappa. Per accedere, correggere o eliminare i dati scrivete a info@skomina.si.">FormSubmit nam posreduje povpraševanje po e-pošti. Cloudflare Turnstile ob uporabi obrazca preverja promet zaradi zaščite pred neželenimi sporočili. Ko naložite zemljevid, Google prejme vaš naslov IP. Za dostop, popravek ali izbris podatkov pišite na info@skomina.si.</p>
+          </details>
+          <a href="/blog/">Blog</a>
+        </div>
+        <div class="footer-legal-bottom">
+          <span data-sl="© 2026 Vina Skomina" data-en="© 2026 Vina Skomina" data-it="© 2026 Vina Skomina">© 2026 Vina Skomina</span>
+          <a href="https://portfolio.skomina.si/" data-sl="Izdelava strani: Domen Skomina" data-en="Website by Domen Skomina" data-it="Sito web: Domen Skomina">Izdelava strani: Domen Skomina</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -670,6 +669,6 @@
     </div>
   </div>
   <script src="/vendor/leaflet/leaflet.js" defer></script>
-  <script src="/script.js?v=20261215f" defer></script>
+  <script src="/script.js?v=20261215h" defer></script>
 </body>
 </html>

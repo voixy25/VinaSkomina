@@ -130,6 +130,7 @@ button, .btn { touch-action: manipulation; font: inherit; }
 .hero h1 { font-size: clamp(2.1rem, 1rem + 2.5vw, 3.5rem); line-height: 1.12; }
 .label-sub { margin: var(--s-3) 0 0; font-size: clamp(1.1rem, 0.95rem + 0.35vw, 1.3rem); line-height: 1.4; color: var(--ink); max-width: none; }
 .dot { padding-inline: 0.55em; }
+.booking-trust-note .dot { padding-inline: 0.15em; }
 .offer { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 50rem); margin: var(--s-5) 0 0; border-block: 7px double var(--rule); }
 .offer-item { display: grid; align-content: center; justify-items: center; gap: 0; padding: var(--s-2) var(--s-3); }
 .offer-item + .offer-item { border-left: 1.5px solid var(--rule); }
@@ -224,6 +225,7 @@ button, .btn { touch-action: manipulation; font: inherit; }
 .tier-stamp { position: absolute; top: 1.4rem; right: 1.4rem; padding: 0.35rem 0.6rem; border: 2px solid var(--vermilion); color: var(--vermilion-deep); font: 700 1.05rem/1.1 var(--display); transform: rotate(-4deg); font-variant-numeric: tabular-nums; background: var(--straw-hi); }
 .tier .btn { justify-self: start; margin-top: var(--s-2); }
 .visit-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 4.5rem); margin-top: var(--s-7); align-items: start; }
+.visit-grid > * { min-width: 0; }
 .faq h3, .booking-box h3 { font-size: var(--fs-2); margin-bottom: var(--s-3); }
 .faq-item { border-top: 1px solid var(--hairline); }
 .faq-item:last-child { border-bottom: 7px double var(--rule); }
@@ -246,7 +248,7 @@ button, .btn { touch-action: manipulation; font: inherit; }
 
 /* Footer */
 .integrated-footer { padding: var(--s-6) 0 var(--s-5); }
-.footer-grid { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: var(--s-5); border-top: 7px double var(--straw); padding-top: var(--s-5); }
+.footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); border-top: 7px double var(--straw); padding-top: var(--s-5); }
 .footer-brand { display: grid; gap: 0.3rem; align-content: start; }
 .footer-brand .logo-name { font: 700 clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem)/1 var(--display); text-transform: uppercase; color: var(--straw); }
 #privacyNotice summary { font-weight: 400; text-decoration: underline; text-underline-offset: 0.2em; list-style: none; }
@@ -255,8 +257,16 @@ button, .btn { touch-action: manipulation; font: inherit; }
 .footer-contact a { min-height: 44px; display: inline-flex; align-items: center; }
 #privacyNotice summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 #privacyNotice p { font-size: 0.92rem; color: var(--green-soft); }
-.footer-legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--hairline-light); font-size: 0.9rem; color: var(--green-soft); }
+.footer-legal { grid-column: 1 / -1; display: grid; gap: var(--s-1); padding-top: var(--s-3); border-top: 1px solid var(--hairline-light); font-size: 0.9rem; color: var(--green-soft); }
 .footer-legal a { min-height: 44px; display: inline-flex; align-items: center; }
+.footer-legal-top { position: relative; min-height: 44px; }
+.footer-legal-top > a { position: absolute; top: 0; right: 0; }
+.footer-legal-top #privacyNotice summary { width: fit-content; }
+.footer-legal-top #privacyNotice p { max-width: 68ch; }
+/* Copyright and credit share a row while it is at least 25rem wide; below that each takes a full centred line */
+.footer-legal-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--s-4); }
+/* Relies on min-width: auto + nowrap: the clamped 0 basis then resolves to each item's text width */
+.footer-legal-bottom > * { flex: 0 1 calc((25rem - 100%) * 999); min-height: 44px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
 
 /* Floating CTA */
 .floating-actions { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 30; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
@@ -289,6 +299,6 @@ button, .btn { touch-action: manipulation; font: inherit; }
   .terroir-band img { aspect-ratio: 4 / 3; }
   .ticket, .contents > div { grid-template-columns: 1fr; gap: 0.1rem; }
   .tier h3 { padding-right: 0; padding-top: 2.6rem; }
-  .footer-legal { flex-direction: column; align-items: flex-start; gap: 0; }
-  .footer-legal > span { min-height: 44px; display: inline-flex; align-items: center; }
+  .booking-trust-note > span:not(.dot) { display: block; }
+  .booking-trust-note > .dot { display: none; }
 }

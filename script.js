@@ -1707,6 +1707,9 @@ window.addEventListener('DOMContentLoaded', () => {
   document.querySelector('.notice-link').addEventListener('click', () => {
     document.getElementById('privacyNotice').open = true;
   });
+  const openPrivacyFromHash = () => { if (location.hash === '#privacyNotice') document.getElementById('privacyNotice').open = true; };
+  openPrivacyFromHash();
+  window.addEventListener('hashchange', openPrivacyFromHash);
   initAirbnbSelects();
   initAirbnbDatePicker();
   syncFormRequirements();

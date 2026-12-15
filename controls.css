@@ -8,7 +8,7 @@
 .map-layer-switch button + button { border-left: 1.5px solid var(--green); }
 .map-layer-switch button.active { background: var(--green); color: var(--straw); }
 .map-loc-pills { display: flex; flex-wrap: wrap; gap: var(--s-1); margin-bottom: var(--s-3); }
-.map-pill { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0 0.85rem; border: 1px solid var(--hairline); background: transparent; color: var(--ink); font: 500 var(--fs-0) var(--text); cursor: pointer; }
+.map-pill { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.3rem 0.85rem; border: 1px solid var(--hairline); background: transparent; color: var(--ink); font: 500 var(--fs-0)/1.15 var(--text); cursor: pointer; }
 .map-pill.active { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); color: var(--green); font-weight: 700; }
 .pin-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .pin-house { background: #b84a27; }
@@ -44,10 +44,10 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--vermilion);
 .sr-only-input { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; pointer-events: none; }
 .booking-trust-note { margin: var(--s-2) 0 0; font-size: 0.92rem; color: var(--ink-soft); }
 .turnstile-slot { min-height: 65px; width: 100%; margin-top: var(--s-2); }
-#meatChoices { display: flex; flex-wrap: wrap; gap: var(--s-1); margin-top: var(--s-2); }
+#meatChoices { display: flex; gap: 0.4rem; min-width: 0; margin-top: var(--s-2); }
 #meatChoices[hidden] { display: none; }
-#meatChoices button { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 0.9rem; border: 1.5px solid var(--green); border-radius: 2px; background: var(--straw-hi); color: var(--green); font: 600 var(--fs-0)/1 var(--text); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
-#meatChoices button::before { content: ""; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M12 5v14M5 12h14%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M12 5v14M5 12h14%27/%3E%3C/svg%3E") center / contain no-repeat; }
+#meatChoices button { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-height: 44px; padding: 0 0.4rem; white-space: nowrap; border: 1.5px solid var(--green); border-radius: 2px; background: var(--straw-hi); color: var(--green); font: 600 var(--fs-0)/1 var(--text); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+#meatChoices button::before { content: ""; flex: none; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M12 5v14M5 12h14%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M12 5v14M5 12h14%27/%3E%3C/svg%3E") center / contain no-repeat; }
 #meatChoices button:hover { background: var(--green-soft); }
 #meatChoices button[aria-pressed="true"] { background: var(--green); color: var(--straw-hi); }
 #meatChoices button[aria-pressed="true"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 12.5l4.5 4.5L19 7.5%27/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 12.5l4.5 4.5L19 7.5%27/%3E%3C/svg%3E"); }
@@ -81,10 +81,10 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--vermilion);
 .airbnb-cal-title { font: 700 var(--fs-1) var(--display); color: var(--green); text-transform: capitalize; }
 .airbnb-cal-nav { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--hairline); background: transparent; color: var(--green); cursor: pointer; }
 .airbnb-cal-nav:disabled { opacity: 0.3; cursor: default; }
-.airbnb-cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 0.25rem; }
+.airbnb-cal-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-bottom: 0.25rem; }
 .airbnb-cal-weekdays span { text-align: center; font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; }
-.airbnb-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); width: 100%; gap: 2px; }
-.airbnb-cal-day { width: 100%; aspect-ratio: 1; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; background: transparent; color: var(--ink); font: 500 0.95rem var(--text); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 120ms var(--ease-out); }
+.airbnb-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); width: 100%; gap: 2px; }
+.airbnb-cal-day { width: 100%; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; background: transparent; color: var(--ink); font: 500 0.95rem var(--text); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 120ms var(--ease-out); }
 .airbnb-cal-day.is-today:not(.selected) { border-color: var(--green); }
 .airbnb-cal-day.selected { background: var(--green); color: var(--straw); font-weight: 700; }
 .airbnb-cal-day:disabled { opacity: 0.32; cursor: default; }
@@ -133,4 +133,12 @@ html.modal-open, body.modal-open { overflow: hidden; }
   .airbnb-calendar { width: 100%; }
   .map-loc-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
   .map-pill { justify-content: flex-start; padding-inline: 0.7rem; text-align: left; }
+}
+@media (max-width: 400px) {
+  #meatChoices { gap: 0.3rem; }
+  #meatChoices button { gap: 0.2rem; padding-inline: 0.25rem; font-size: 0.9rem; }
+  #meatChoices button::before { width: 11px; height: 11px; }
+}
+@media (max-width: 340px) {
+  #meatChoices button::before { display: none; }
 }
