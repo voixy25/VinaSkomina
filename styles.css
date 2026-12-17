@@ -205,6 +205,9 @@ button, .btn { touch-action: manipulation; font: inherit; }
 .good h3 { font-size: var(--fs-3); margin-bottom: var(--s-3); }
 .ticket-line { display: inline-block; padding: 0.25rem 0.6rem; border: 1px solid var(--hairline-light); font-size: 0.92rem; color: var(--green-soft); }
 .rate { font-weight: 700; font-variant-numeric: tabular-nums; font-size: var(--fs-2); color: var(--straw); }
+.good-tickets { margin: var(--s-4) 0; }
+.tickets-prices .ticket { grid-template-columns: 1fr auto; }
+.tickets-prices dd { text-align: right; color: var(--straw); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .good-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-4); }
 .goods .text-link, .goods label { color: var(--straw); }
 .qty-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
@@ -266,6 +269,7 @@ button, .btn { touch-action: manipulation; font: inherit; }
 .footer-legal-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--s-4); }
 /* Relies on min-width: auto + nowrap: the clamped 0 basis then resolves to each item's text width */
 .footer-legal-bottom > * { flex: 0 1 calc((25rem - 100%) * 999); min-height: 44px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+.footer-credits { display: inline-flex; align-items: center; justify-content: center; gap: 0 0.1rem; }
 
 /* Floating CTA */
 .floating-actions { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 30; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
@@ -298,6 +302,7 @@ button, .btn { touch-action: manipulation; font: inherit; }
   .label-sub > .dot { display: none; }
   .terroir-band img { aspect-ratio: 4 / 3; }
   .ticket, .contents > div { grid-template-columns: 1fr; gap: 0.1rem; }
+  .tickets-prices .ticket { grid-template-columns: 1fr auto; gap: var(--s-2); }
   .tier h3 { padding-right: 0; padding-top: 2.6rem; }
   .booking-trust-note { text-align: center; }
   .notes-list { grid-template-columns: 1fr; }
@@ -306,4 +311,7 @@ button, .btn { touch-action: manipulation; font: inherit; }
   .booking-trust-note > span:not(.dot) { display: block; }
   .footer-legal-top { justify-content: center; gap: var(--s-6); }
   .booking-trust-note > .dot { display: none; }
+}
+@media (max-width: 400px) {
+  .footer-legal-bottom > .footer-credits { flex-wrap: wrap; white-space: normal; }
 }

@@ -1052,6 +1052,10 @@ let googleSatLayer = null;
 let googleRoadLayer = null;
 let mapMarkers = {};
 let mapBoundsGroup = null;
+let leafletLoadPromise = null;
+let terroirMapInitPromise = null;
+let pendingMapLayer = null;
+let pendingMapFocus = null;
 
 const mapLocations = {
   house: {
@@ -1175,73 +1179,147 @@ function createPopupHTML(locKey) {
   `;
 }
 
-function initTerroirMap() {
-  if (terroirMap) return;
-  document.getElementById('mapStart').hidden = true;
-  const mapEl = document.getElementById('terroirMap');
-  if (!mapEl) return;
+function loadLeafletStylesheet() {
+  const existing = document.querySelector('link[href*="/vendor/leaflet/leaflet.css"]');
+  if (existing) return Promise.resolve();
+  return new Promise((resolve) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/vendor/leaflet/leaflet.css';
+    link.addEventListener('load', () => resolve(), { once: true });
+    link.addEventListener('error', () => resolve(), { once: true });
+    document.head.appendChild(link);
+  });
+}
 
-  if (typeof L === 'undefined') {
-    mapEl.innerHTML = `<iframe title="Google Maps Oševljek 14" width="100%" height="100%" style="border:0" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=45.88042,13.69613&t=k&z=16&ie=UTF8&iwloc=&output=embed"></iframe>`;
-    return;
+function loadLeafletScript() {
+  if (typeof L !== 'undefined') return Promise.resolve(true);
+  const existing = document.querySelector('script[src*="/vendor/leaflet/leaflet.js"]');
+  if (existing) {
+    return new Promise((resolve) => {
+      existing.addEventListener('load', () => resolve(typeof L !== 'undefined'), { once: true });
+      existing.addEventListener('error', () => resolve(false), { once: true });
+    });
   }
-
-  terroirMap = L.map('terroirMap', {
-    center: [45.8784, 13.6964],
-    zoom: 16,
-    scrollWheelZoom: false
+  return new Promise((resolve) => {
+    const script = document.createElement('script');
+    script.src = '/vendor/leaflet/leaflet.js';
+    script.async = true;
+    script.addEventListener('load', () => resolve(typeof L !== 'undefined'), { once: true });
+    script.addEventListener('error', () => resolve(false), { once: true });
+    document.head.appendChild(script);
   });
+}
 
-  // Google Maps Hybrid (Satellite + Labels) & Google Roadmap tiles
-  googleSatLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=y&hl=sl&x={x}&y={y}&z={z}', {
-    maxZoom: 20,
-    attribution: '© Google Maps'
-  });
+function loadLeaflet() {
+  if (typeof L !== 'undefined' && document.querySelector('link[href*="/vendor/leaflet/leaflet.css"]')) {
+    return Promise.resolve(true);
+  }
+  if (!leafletLoadPromise) {
+    leafletLoadPromise = Promise.all([loadLeafletStylesheet(), loadLeafletScript()])
+      .then(([, scriptOk]) => scriptOk);
+  }
+  return leafletLoadPromise;
+}
 
-  googleRoadLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=m&hl=sl&x={x}&y={y}&z={z}', {
-    maxZoom: 20,
-    attribution: '© Google Maps'
-  });
+async function initTerroirMap() {
+  if (terroirMap) return true;
+  if (terroirMapInitPromise) return terroirMapInitPromise;
 
-  googleSatLayer.addTo(terroirMap);
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) terroirMap.options.zoomAnimation = false;
+  const startBtn = document.getElementById('mapStart');
+  const placeholder = document.querySelector('.map-placeholder');
+  const mapEl = document.getElementById('terroirMap');
+  if (!mapEl) return false;
 
-  const groupLayers = [];
+  if (startBtn) startBtn.disabled = true;
 
-  Object.keys(mapLocations).forEach(key => {
-    const loc = mapLocations[key];
+  terroirMapInitPromise = (async () => {
+    const loaded = await loadLeaflet();
+    if (startBtn) startBtn.hidden = true;
+    if (placeholder) placeholder.style.display = 'none';
 
-    if (loc.polygon) {
-      const poly = L.polygon(loc.polygon, {
-        color: loc.color,
-        weight: 2.4,
-        fillColor: loc.color,
-        fillOpacity: 0.3
-      }).addTo(terroirMap);
-      groupLayers.push(poly);
+    if (!loaded || typeof L === 'undefined') {
+      mapEl.innerHTML = `<iframe title="Google Maps Oševljek 14" width="100%" height="100%" style="border:0" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=45.88042,13.69613&t=k&z=16&ie=UTF8&iwloc=&output=embed"></iframe>`;
+      return false;
     }
 
-    const marker = L.marker(loc.coords, {
-      icon: createPinIcon(key)
-    }).addTo(terroirMap);
+    terroirMap = L.map('terroirMap', {
+      center: [45.8784, 13.6964],
+      zoom: 16,
+      scrollWheelZoom: false
+    });
 
-    marker.bindPopup(createPopupHTML(key));
-    mapMarkers[key] = marker;
-    groupLayers.push(marker);
-  });
+    // Google Maps Hybrid (Satellite + Labels) & Google Roadmap tiles
+    googleSatLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=y&hl=sl&x={x}&y={y}&z={z}', {
+      maxZoom: 20,
+      attribution: '© Google Maps'
+    });
 
-  mapBoundsGroup = L.featureGroup(groupLayers);
-  terroirMap.fitBounds(mapBoundsGroup.getBounds().pad(0.28));
+    googleRoadLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=m&hl=sl&x={x}&y={y}&z={z}', {
+      maxZoom: 20,
+      attribution: '© Google Maps'
+    });
+
+    googleSatLayer.addTo(terroirMap);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) terroirMap.options.zoomAnimation = false;
+
+    const groupLayers = [];
+
+    Object.keys(mapLocations).forEach(key => {
+      const loc = mapLocations[key];
+
+      if (loc.polygon) {
+        const poly = L.polygon(loc.polygon, {
+          color: loc.color,
+          weight: 2.4,
+          fillColor: loc.color,
+          fillOpacity: 0.3
+        }).addTo(terroirMap);
+        groupLayers.push(poly);
+      }
+
+      const marker = L.marker(loc.coords, {
+        icon: createPinIcon(key)
+      }).addTo(terroirMap);
+
+      marker.bindPopup(createPopupHTML(key));
+      mapMarkers[key] = marker;
+      groupLayers.push(marker);
+    });
+
+    mapBoundsGroup = L.featureGroup(groupLayers);
+    terroirMap.fitBounds(mapBoundsGroup.getBounds().pad(0.28));
+    return true;
+  })();
+
+  const ready = await terroirMapInitPromise;
+  if (ready) {
+    if (pendingMapLayer) {
+      const mode = pendingMapLayer;
+      pendingMapLayer = null;
+      setMapLayer(mode);
+    }
+    if (pendingMapFocus) {
+      const locKey = pendingMapFocus;
+      pendingMapFocus = null;
+      focusMapLocation(locKey);
+    }
+  }
+  return ready;
 }
 
 function setMapLayer(mode) {
-  initTerroirMap();
-  if (!terroirMap) return;
   const btnSat = document.getElementById('btnLayerSat');
   const btnMap = document.getElementById('btnLayerMap');
   if (btnSat) btnSat.classList.toggle('active', mode === 'sat');
   if (btnMap) btnMap.classList.toggle('active', mode === 'map');
+
+  if (!terroirMap) {
+    pendingMapLayer = mode;
+    initTerroirMap();
+    return;
+  }
   terroirMap.getContainer().classList.toggle('is-road', mode === 'map');
 
   if (mode === 'sat') {
@@ -1254,12 +1332,15 @@ function setMapLayer(mode) {
 }
 
 function focusMapLocation(locKey) {
-  initTerroirMap();
   document.querySelectorAll('.map-pill').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-loc') === locKey);
   });
 
-  if (!terroirMap) return;
+  if (!terroirMap) {
+    pendingMapFocus = locKey;
+    initTerroirMap();
+    return;
+  }
 
   if (locKey === 'all') {
     terroirMap.closePopup();
