@@ -149,11 +149,11 @@ const itemData = {
     sl: {
       cat: 'Dolgoletna tradicionalna receptura',
       title: 'Domače suhomesnine',
-      desc: 'Do pred nekaj leti smo prašiče redili sami, danes pa jih kupimo, zakoljemo in mesnine pripravimo na Dolenjskem. Pršut, šalam in panceto nato sušimo in zorimo v domači kleti v Oševljeku, pripravimo pa tudi sladke klobase in krodegine za kuhanje.',
+      desc: 'Do pred nekaj leti smo prašiče redili sami, danes pa jih kupimo in zakoljemo na Dolenjskem, mesnine pa pripravimo doma. Pršut, šalam in panceto nato sušimo in zorimo v domači kleti v Oševljeku, pripravimo pa tudi sladke klobase in krodegine za kuhanje.',
       specs: [
         ['Suhe mesnine (zorene v kleti)', 'Pršut, šalam, panceta'],
         ['Za kuhanje', 'Sladke klobase in tradicionalne krodegine'],
-        ['Priprava mesa', 'Prašiči in priprava mesnin na Dolenjskem'],
+        ['Priprava mesa', 'Meso iz Dolenjske, priprava mesnin doma'],
         ['Zorenje', 'Sušenje in zorenje v domači kleti v Oševljeku'],
         ['Nakup', 'Po predhodnem dogovoru ali ob degustaciji v kleti']
       ],
@@ -168,11 +168,11 @@ const itemData = {
     en: {
       cat: 'Longstanding traditional recipe',
       title: 'Homemade Cured Meats',
-      desc: 'Until a few years ago we raised our own pigs; today we buy and slaughter them and prepare the meats in Dolenjska. We then dry and age prosciutto, šalam, and pancetta in our home cellar in Oševljek, and also make sladke klobase and krodegine sausages for cooking.',
+      desc: 'Until a few years ago we raised our own pigs; today we buy and slaughter them in Dolenjska and prepare the meats at home. We then dry and age prosciutto, šalam and pancetta in our home cellar in Oševljek, and also make sladke klobase and krodegine sausages for cooking.',
       specs: [
         ['Cured cuts (cellar-aged)', 'Prosciutto, šalam, pancetta'],
         ['For cooking', 'Sladke klobase and traditional krodegine sausages'],
-        ['Preparation', 'Pigs sourced and meats prepared in Dolenjska'],
+        ['Preparation', 'Pigs from Dolenjska, meats prepared at home'],
         ['Aging', 'Dried and aged in our cellar in Oševljek'],
         ['Availability', 'By prior inquiry or during cellar tastings']
       ],
@@ -187,11 +187,11 @@ const itemData = {
     it: {
       cat: 'Ricetta tradizionale di lunga data',
       title: 'Salumi Fatti in Casa',
-      desc: 'Fino a qualche anno fa allevavamo i maiali noi stessi; oggi li acquistiamo, macelliamo e prepariamo le carni nella Dolenjska. Asciugiamo e stagioniamo poi prosciutto crudo, salame (šalam) e pancetta nella nostra cantina a Oševljek, oltre a preparare salsicce (sladke klobase) e cotechini (krodegine) da cuocere.',
+      desc: 'Fino a qualche anno fa allevavamo i maiali noi stessi; oggi li acquistiamo e macelliamo nella Dolenjska e prepariamo i salumi in casa. Asciugiamo e stagioniamo poi prosciutto crudo, salame (šalam) e pancetta nella nostra cantina a Oševljek, oltre a preparare salsicce (sladke klobase) e cotechini (krodegine) da cuocere.',
       specs: [
         ['Salumi stagionati in cantina', 'Prosciutto crudo, salame (šalam), pancetta'],
         ['Da cuocere', 'Salsicce dolci (sladke klobase) e cotechini (krodegine)'],
-        ['Preparazione', 'Maiali e lavorazione delle carni nella Dolenjska'],
+        ['Preparazione', 'Maiali dalla Dolenjska, preparazione dei salumi in casa'],
         ['Stagionatura', 'Asciugatura e stagionatura nella cantina a Oševljek'],
         ['Acquisto', 'Su prenotazione o durante le degustazioni in cantina']
       ],
