@@ -96,6 +96,11 @@ button, .btn { touch-action: manipulation; font: inherit; }
   .text-link:hover { text-decoration-thickness: 2px; }
 }
 
+/* Concept notice bar & stage wrapper */
+.showcase-notice { background: rgba(30, 61, 39, 0.06); border-bottom: 1px solid var(--hairline); padding: 0.45rem 0; color: var(--ink); font-size: clamp(0.82rem, 0.78rem + 0.14vw, 0.88rem); line-height: 1.4; text-align: center; }
+.showcase-notice-text { margin: 0; max-width: none; text-wrap: pretty; }
+.site-stage { position: relative; }
+
 /* Header: a sticky label band on small screens; the masthead inside the hero frame on wide ones */
 #siteHeader { position: sticky; top: 0; z-index: 40; padding-inline: var(--gutter); background: var(--straw) var(--paper); background-size: 240px; border-bottom: 7px double var(--rule); }
 .nav-inner { display: flex; align-items: center; gap: var(--s-3); min-height: var(--header-h); max-width: 1320px; margin-inline: auto; }
@@ -206,6 +211,7 @@ button, .btn { touch-action: manipulation; font: inherit; }
 .ticket-line { display: inline-block; padding: 0.25rem 0.6rem; border: 1px solid var(--hairline-light); font-size: 0.92rem; color: var(--green-soft); }
 .rate { font-weight: 700; font-variant-numeric: tabular-nums; font-size: var(--fs-2); color: var(--straw); }
 .good-tickets { margin: var(--s-4) 0; }
+.tickets-prices { font-variant-numeric: tabular-nums; }
 .tickets-prices .ticket { grid-template-columns: 1fr auto; }
 .tickets-prices dd { text-align: right; color: var(--straw); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .good-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-4); }
@@ -239,6 +245,7 @@ button, .btn { touch-action: manipulation; font: inherit; }
 .faq-item p { padding-bottom: var(--s-3); margin: 0; }
 .booking-box { padding: clamp(1.75rem, 3vw, 2.5rem); }
 .booking-phone-callout { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s-1); margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--hairline); font-size: var(--fs-0); }
+.form-showcase-note { margin: var(--s-2) 0 0; padding: 0.55rem 0.75rem; border-left: 2px solid var(--vermilion); background: rgba(30, 61, 39, 0.05); font-size: 0.9rem; line-height: 1.45; color: var(--ink); max-width: none; }
 .booking-phone-btn { font: 700 var(--fs-1) var(--display); color: var(--green); min-height: 44px; display: inline-flex; align-items: center; font-variant-numeric: tabular-nums; }
 
 /* Notes from the cellar */
@@ -264,6 +271,7 @@ button, .btn { touch-action: manipulation; font: inherit; }
 .footer-legal { grid-column: 1 / -1; display: grid; gap: var(--s-1); padding-top: var(--s-3); border-top: 1px solid var(--hairline-light); font-size: 0.9rem; color: var(--green-soft); }
 .footer-legal a { min-height: 44px; display: inline-flex; align-items: center; }
 .footer-legal-top { display: flex; justify-content: space-between; gap: var(--s-4); }
+.footer-showcase-note { margin: 0; max-width: none; color: var(--green-soft); line-height: 1.45; }
 .footer-link-btn { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 /* Copyright and credit share a row while it is at least 25rem wide; below that each takes a full centred line */
 .footer-legal-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--s-4); }
@@ -278,7 +286,7 @@ button, .btn { touch-action: manipulation; font: inherit; }
 
 /* Responsive */
 @media (max-width: 1080px) {
-  #mainNav { position: fixed; inset: var(--header-h) 0 auto 0; display: none; padding: var(--s-4) var(--gutter) var(--s-5); background: var(--straw) var(--paper); background-size: 240px; border-bottom: 7px double var(--rule); }
+  #mainNav { position: absolute; inset: calc(100% + 7px) 0 auto 0; display: none; padding: var(--s-4) var(--gutter) var(--s-5); background: var(--straw) var(--paper); background-size: 240px; border-bottom: 7px double var(--rule); }
   #mainNav.open { display: grid; gap: var(--s-3); }
   #mainNav ul { flex-direction: column; }
   #mainNav ul a { font: 700 var(--fs-2) var(--display); padding: 0.55rem 0; }
@@ -310,6 +318,7 @@ button, .btn { touch-action: manipulation; font: inherit; }
   .notes-list.is-drifting li + li { border-top: 0; }
   .booking-trust-note > span:not(.dot) { display: block; }
   .footer-legal-top { justify-content: center; gap: var(--s-6); }
+  .footer-showcase-note { text-align: center; }
   .booking-trust-note > .dot { display: none; }
 }
 @media (max-width: 400px) {

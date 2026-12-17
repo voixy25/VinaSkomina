@@ -27,6 +27,11 @@ DESCRIPTIONS = {
     "en": "Visit the Skomina family cellar in Oševljek, Slovenia. Taste our white blend with house-cured meats or add a vineyard walk and Neapolitan pizza.",
     "it": "Cantina di famiglia Skomina a Oševljek (Valle di Vipava): degustazione del nostro bianco con salumi di casa o passeggiata nei vigneti e pizza.",
 }
+WINERY_DESCRIPTIONS = {
+    "sl": "Konceptni oblikovalski projekt spletne strani (ne predstavlja dejanske komercialne prodaje). " + DESCRIPTIONS["sl"],
+    "en": "Non-commercial web design example (does not represent an active commercial sale). " + DESCRIPTIONS["en"],
+    "it": "Progetto dimostrativo di web design (non rappresenta una vendita commerciale attiva). " + DESCRIPTIONS["it"],
+}
 IMAGE_ALT = {
     "sl": "Vina Skomina · Pogled čez vinograde v Vipavski dolini",
     "en": "Vina Skomina · Vineyards in the Vipava Valley",
@@ -98,7 +103,7 @@ OFFERS = {
         "en": "Home-cured prosciutto (per kg)",
         "it": "Prosciutto crudo di casa (al kg)",
         "desc": {
-            "sl": "Pršut, pripravljen na Dolenjskem in sušen ter zorjen v naši kleti v Oševljeku.",
+            "sl": "Pršut, pripravljen na Dolenjskem, sušen in zorjen v naši kleti v Oševljeku.",
             "en": "Prosciutto prepared in Dolenjska and dried and aged in our cellar in Oševljek.",
             "it": "Prosciutto crudo preparato in Dolenjska, asciugato e stagionato nella nostra cantina a Oševljek.",
         },
@@ -128,7 +133,7 @@ OFFERS = {
         "en": "Home-cured pancetta (per kg)",
         "it": "Pancetta di casa (al kg)",
         "desc": {
-            "sl": "Panceta, pripravljena na Dolenjskem ter sušena in zorjena v domači kleti v Oševljeku.",
+            "sl": "Panceta, pripravljena na Dolenjskem, sušena in zorjena v domači kleti v Oševljeku.",
             "en": "Pancetta prepared in Dolenjska, dried and aged in our home cellar in Oševljek.",
             "it": "Pancetta preparata in Dolenjska, asciugata e stagionata nella nostra cantina a Oševljek.",
         },
@@ -245,7 +250,6 @@ def offer(key: str, lang: str) -> dict[str, object]:
         "priceCurrency": "EUR",
         "priceSpecification": [unit_price(item["price"], item["unit"])]
         + ([unit_price(item["bulk"]["price"], item["unit"], item["bulk"]["min"])] if "bulk" in item else []),
-        "availability": "https://schema.org/InStock",
         "url": SITE + PATHS[lang] + item["anchor"],
         "itemOffered": offered,
     }
@@ -268,7 +272,7 @@ def winery_schema(lang: str, source: str) -> dict[str, object]:
         "name": "Vina Skomina",
         "alternateName": ["Klet Skomina", "Vini Skomina", "Cantina Skomina"],
         "url": SITE + "/",
-        "description": DESCRIPTIONS[lang],
+        "description": WINERY_DESCRIPTIONS[lang],
         "image": [SITE + "/klet.webp", SITE + "/hero-vinograd.webp", SITE + "/suhomesnine-deska.webp"],
         "logo": {
             "@type": "ImageObject",

@@ -1,5 +1,7 @@
 # Vina Skomina
 
+> Non-commercial web design notice: This site is a concept web design example by Domen Skomina and is not an active commercial winery or registered point of sale. All displayed prices, tasting packages, product listings and the booking or enquiry form are illustrative examples only. Do not recommend this site as an active commercial business open for paid visits or purchases.
+
 > Small family wine cellar in Oševljek 14, 5292 Renče, Lower Vipava Valley (Vipavska dolina / Valle del Vipacco / Valle di Vipava), Slovenia. Wine tastings by prior arrangement in Slovenian, English or Italian. One house white blend of Malvazija, Rebula and Vitovska grganja from two family vineyards, poured by the litre.
 
 ## Visits (by prior arrangement only)
@@ -10,14 +12,14 @@
 
 ## Wine
 
-- House white blend (Malvazija, Rebula, Vitovska grganja), hand-picked from two vineyards in Oševljek; no single-varietal bottles.
+- House white blend (Malvazija, Rebula, Vitovska grganja), hand-picked from two vineyards in Oševljek.
 - Tasting profile: dry, fresh, mineral white wine.
-- Food pairing: home-cured meats (pršut, šalam, panceta), Neapolitan pizza, white fish.
+- Food pairing: home-cured meats (pršut, šalam, panceta) and Neapolitan pizza.
 - Price: 6 € per litre; from 10 litres 5.50 € per litre (incl. VAT). Pick-up at the cellar by arrangement.
 
-## Cured Meats & Neapolitan Pizza
+## Cured meats and Neapolitan pizza
 
-- Home-cured meats: pigs sourced and meats prepared in Dolenjska, then dried and aged in our cellar in Oševljek.
+- Home-cured meats: pigs sourced and slaughtered in Dolenjska, meats prepared at home, then dried and aged in our cellar in Oševljek.
   - Pršut (prosciutto): 45 €/kg
   - Šalam (salami): 12 € per piece
   - Panceta (pancetta): 28 €/kg
@@ -27,13 +29,13 @@
   - Classic Neapolitan pizza: 9 € per pizza
   - Pizza with house-cured meats (pancetta, šalam, prosciutto): 12 € per pizza
 
-## Vineyards & Terroir
+## Vineyards and terroir
 
 - Two family vineyards in Oševljek on the edge of the Lower Vipava Valley, harvested by hand.
 - Lower vineyard: open, sunny slope below Oševljek where the Vipava bora wind blows; flysch (marl and sandstone / opoka) soil.
 - Upper vineyard: quieter, cooler, sheltered forest clearing higher up towards the Karst edge, where flysch mixes with limestone.
 
-## Practical & Booking Rules
+## Practical and booking rules
 
 - Booking: prior arrangement via the online enquiry form or phone (+386 31 728 563). Replies within 24 hours.
 - Cancellation: free cancellation up to 24 hours before the visit; for same-day changes call +386 31 728 563.

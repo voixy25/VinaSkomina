@@ -25,7 +25,7 @@
 .post h1 { font-size: var(--fs-3); margin: var(--s-1) 0 var(--s-4); padding-bottom: var(--s-4); border-bottom: 7px double var(--rule); }
 .post h2 { font-size: var(--fs-2); margin: var(--s-5) 0 var(--s-2); }
 .post h3 { font-family: var(--text); font-size: var(--fs-1); font-weight: 700; margin: var(--s-4) 0 var(--s-1); }
-.post p, .post li { max-width: 66ch; }
+.post p, .post li { max-width: 66ch; text-wrap: pretty; }
 .post .lead { font-size: var(--fs-2); line-height: 1.45; color: var(--ink); }
 .post ul, .post ol { padding-left: 1.2rem; margin: 0 0 var(--s-3); }
 .post li { margin-bottom: 0.35rem; }
@@ -34,7 +34,7 @@
 .post .post-hero { margin: 0 0 var(--s-4); }
 .post figcaption { padding-top: var(--s-1); font-size: var(--fs-0); color: var(--ink-soft); }
 .post-table-wrap { overflow-x: auto; margin: var(--s-4) 0; border-block: 7px double var(--rule); }
-.post table { width: 100%; border-collapse: collapse; font-size: var(--fs-0); text-align: left; }
+.post table { width: 100%; border-collapse: collapse; font-size: var(--fs-0); font-variant-numeric: tabular-nums; text-align: left; }
 .post th, .post td { padding: 0.65rem 0.75rem; vertical-align: top; }
 .post th { font-weight: 700; color: var(--green); }
 .post thead th { border-bottom: 1.5px solid var(--rule); }

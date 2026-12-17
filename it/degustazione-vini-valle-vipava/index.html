@@ -48,7 +48,7 @@
           "Cantina Skomina"
         ],
         "url": "https://vina.skomina.si/",
-        "description": "Cantina di famiglia Skomina a Oševljek (Valle di Vipava): degustazione del nostro bianco con salumi di casa o passeggiata nei vigneti e pizza.",
+        "description": "Progetto dimostrativo di web design (non rappresenta una vendita commerciale attiva). Cantina di famiglia Skomina a Oševljek (Valle di Vipava): degustazione del nostro bianco con salumi di casa o passeggiata nei vigneti e pizza.",
         "image": [
           "https://vina.skomina.si/klet.webp",
           "https://vina.skomina.si/hero-vinograd.webp",
@@ -109,7 +109,6 @@
                 "valueAddedTaxIncluded": true
               }
             ],
-            "availability": "https://schema.org/InStock",
             "url": "https://vina.skomina.si/it/degustazione-vini-valle-vipava/#degustacije",
             "itemOffered": {
               "@type": "Service",
@@ -131,7 +130,6 @@
                 "valueAddedTaxIncluded": true
               }
             ],
-            "availability": "https://schema.org/InStock",
             "url": "https://vina.skomina.si/it/degustazione-vini-valle-vipava/#degustacije",
             "itemOffered": {
               "@type": "Service",
@@ -165,7 +163,6 @@
                 }
               }
             ],
-            "availability": "https://schema.org/InStock",
             "url": "https://vina.skomina.si/it/degustazione-vini-valle-vipava/#vina",
             "itemOffered": {
               "@type": "Product",
@@ -188,7 +185,6 @@
                 "valueAddedTaxIncluded": true
               }
             ],
-            "availability": "https://schema.org/InStock",
             "url": "https://vina.skomina.si/it/degustazione-vini-valle-vipava/#vina",
             "itemOffered": {
               "@type": "Product",
@@ -211,7 +207,6 @@
                 "valueAddedTaxIncluded": true
               }
             ],
-            "availability": "https://schema.org/InStock",
             "url": "https://vina.skomina.si/it/degustazione-vini-valle-vipava/#vina",
             "itemOffered": {
               "@type": "Product",
@@ -234,7 +229,6 @@
                 "valueAddedTaxIncluded": true
               }
             ],
-            "availability": "https://schema.org/InStock",
             "url": "https://vina.skomina.si/it/degustazione-vini-valle-vipava/#vina",
             "itemOffered": {
               "@type": "Product",
@@ -257,7 +251,6 @@
                 "valueAddedTaxIncluded": true
               }
             ],
-            "availability": "https://schema.org/InStock",
             "url": "https://vina.skomina.si/it/degustazione-vini-valle-vipava/#vina",
             "itemOffered": {
               "@type": "Product",
@@ -280,7 +273,6 @@
                 "valueAddedTaxIncluded": true
               }
             ],
-            "availability": "https://schema.org/InStock",
             "url": "https://vina.skomina.si/it/degustazione-vini-valle-vipava/#vina",
             "itemOffered": {
               "@type": "Product",
@@ -303,7 +295,6 @@
                 "valueAddedTaxIncluded": true
               }
             ],
-            "availability": "https://schema.org/InStock",
             "url": "https://vina.skomina.si/it/degustazione-vini-valle-vipava/#vina",
             "itemOffered": {
               "@type": "Product",
@@ -326,7 +317,6 @@
                 "valueAddedTaxIncluded": true
               }
             ],
-            "availability": "https://schema.org/InStock",
             "url": "https://vina.skomina.si/it/degustazione-vini-valle-vipava/#vina",
             "itemOffered": {
               "@type": "Product",
@@ -432,12 +422,16 @@
   <link rel="preload" href="/fonts/source-serif-4-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/plates/vineyard-band.webp" as="image" type="image/webp" fetchpriority="high" />
   <meta name="theme-color" content="#f2e8b9" />
-  <link rel="stylesheet" href="/styles.css?v=20261217a" />
+  <link rel="stylesheet" href="/styles.css?v=20261217c" />
   <link rel="stylesheet" href="/controls.css?v=20261215n" />
 </head>
 <body>
   <a class="skip" href="#main" data-sl="Preskoči na vsebino" data-en="Skip to content" data-it="Vai al contenuto">Vai al contenuto</a>
+  <div class="showcase-notice" role="note" aria-label="Avviso sul progetto dimostrativo" data-aria-sl="Obvestilo o konceptnem projektu" data-aria-en="Concept site notice" data-aria-it="Avviso sul progetto dimostrativo">
+    <p class="wrap showcase-notice-text" data-sl="Konceptni oblikovalski projekt · Prikazane cene, degustacije in obrazec so le primer spletnega oblikovanja in ne predstavljajo dejanske prodaje." data-en="Concept site · Displayed prices, tastings and the enquiry form are a web design example only and do not represent an active commercial sale." data-it="Progetto dimostrativo di web design · Prezzi, degustazioni e modulo sono solo un esempio grafico e non rappresentano una vendita commerciale attiva.">Progetto dimostrativo di web design · Prezzi, degustazioni e modulo sono solo un esempio grafico e non rappresentano una vendita commerciale attiva.</p>
+  </div>
 
+  <div class="site-stage">
   <header id="siteHeader">
     <div class="nav-inner">
       <a href="#domov" class="logo" onclick="scrollToSection(event, 'domov')">Vina Skomina</a>
@@ -766,11 +760,11 @@
           <div class="form-grid" id="optionalFormGrid">
             <div class="form-group full" id="phoneGroup">
               <label for="bPhone" data-sl="Telefon (neobvezno)" data-en="Phone (optional)" data-it="Telefono (facoltativo)">Telefono (facoltativo)</label>
-              <input id="bPhone" name="phone" type="tel" placeholder="+39 ..." data-ph-sl="+386 ..." data-ph-en="+386 ..." data-ph-it="+39 ..." autocomplete="tel" />
+              <input id="bPhone" name="phone" type="tel" placeholder="+39 …" data-ph-sl="+386 …" data-ph-en="+386 …" data-ph-it="+39 …" autocomplete="tel" />
             </div>
             <div class="form-group full" id="notesGroup">
               <label for="bNotes" data-sl="Naročilo ali opombe (neobvezno)" data-en="Order or notes (optional)" data-it="Ordine o note (facoltativo)">Ordine o note (facoltativo)</label>
-              <textarea rows="2" id="bNotes" name="notes" placeholder="Es. Uvaggio Bianco, 5 L..." data-ph-sl="Npr. Bela zvrst, 5 L..." data-ph-en="E.g. House White Blend, 5 L..." data-ph-it="Es. Uvaggio Bianco, 5 L..."></textarea>
+              <textarea rows="2" id="bNotes" name="notes" placeholder="Es. Uvaggio bianco, 5 L" data-ph-sl="Npr. Bela zvrst, 5 L" data-ph-en="E.g. House white blend, 5 L" data-ph-it="Es. Uvaggio bianco, 5 L"></textarea>
             </div>
           </div>
           <div id="meatChoices" role="group" aria-label="Aggiungi salumi all&#x27;ordine" data-aria-sl="Dodaj suhomesnine v naročilo" data-aria-en="Add cured meats to the order" data-aria-it="Aggiungi salumi all&#x27;ordine" hidden>
@@ -780,6 +774,7 @@
           </div>
           <a class="notice-link" href="#privacyNotice" onclick="openPrivacyModal(event)" aria-haspopup="dialog" data-sl="Kako obdelujemo vaše podatke" data-en="How we use your data" data-it="Come utilizziamo i vostri dati">Come utilizziamo i vostri dati</a>
           <div id="turnstile-widget" class="turnstile-slot" data-turnstile-sitekey="0x4AAAAAAGKedhouu-wiN_vN" data-turnstile-action="booking"></div>
+          <p class="form-showcase-note" data-sl="Stran je primer spletnega oblikovanja. Oddaja obrazca ne predstavlja zavezujoče rezervacije ali komercialne prodaje." data-en="This site is a design example. Submitting this form does not create a binding booking or commercial sale." data-it="Questo sito è un esempio di web design. L&#x27;invio del modulo non costituisce una prenotazione vincolante né una vendita commerciale.">Questo sito è un esempio di web design. L'invio del modulo non costituisce una prenotazione vincolante né una vendita commerciale.</p>
           <button type="submit" id="bookingSubmitBtn" class="btn btn-primary" style="width: 100%; margin-top: 0.65rem;" data-sl="Pošlji povpraševanje" data-en="Send Request" data-it="Invia richiesta">Invia richiesta</button>
           <p class="booking-trust-note"><span data-sl="Odgovorimo v 24 urah" data-en="Reply within 24h" data-it="Risposta entro 24 ore">Risposta entro 24 ore</span> <span class="dot" aria-hidden="true">·</span> <span data-sl="Brezplačna odpoved do 24h prej" data-en="Free cancellation up to 24h before" data-it="Cancellazione gratuita fino a 24h prima">Cancellazione gratuita fino a 24h prima</span></p>
           <div class="form-status" id="bookingSuccess" role="status" aria-live="polite"></div>
@@ -823,6 +818,7 @@
           <button type="button" class="footer-link-btn" onclick="openPrivacyModal()" aria-haspopup="dialog" data-sl="Zasebnost" data-en="Privacy" data-it="Privacy">Privacy</button>
           <a href="/blog/">Blog</a>
         </div>
+        <p class="footer-showcase-note" data-sl="Konceptni oblikovalski projekt Domna Skomine. Stran ni aktivno registrirano prodajno mesto." data-en="Non-commercial web design example by Domen Skomina. Not an active registered point of sale." data-it="Progetto dimostrativo di web design non commerciale di Domen Skomina. Non è un punto vendita attivo registrato.">Progetto dimostrativo di web design non commerciale di Domen Skomina. Non è un punto vendita attivo registrato.</p>
         <div class="footer-legal-bottom">
           <span data-sl="© 2026 Vina Skomina" data-en="© 2026 Vina Skomina" data-it="© 2026 Vina Skomina">© 2026 Vina Skomina</span>
           <span class="footer-credits">
@@ -834,6 +830,7 @@
       </div>
     </div>
   </footer>
+  </div>
 
   <div class="floating-actions" id="floatingActions">
     <a href="#bookingBox" onclick="scrollToBooking(event)" class="floating-cta" id="floatingCta" data-sl="Rezerviraj" data-en="Book" data-it="Prenota">Prenota</a>
@@ -870,14 +867,14 @@
         <label for="modalWineQty" class="qty-label" data-sl="Količina" data-en="Quantity" data-it="Quantità">Quantità</label>
         <div class="qty-stepper">
           <button type="button" class="qty-btn" onclick="stepWineQty(-1)" aria-label="Meno litri" data-aria-sl="Manj litrov" data-aria-en="Fewer litres" data-aria-it="Meno litri"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
-          <input type="number" inputmode="numeric" id="modalWineQty" value="1" min="1" max="500" onchange="syncWineQty(this.value)" aria-label="Numero di litri" data-aria-sl="Število litrov" data-aria-en="Number of liters" data-aria-it="Numero di litri" />
+          <input type="number" inputmode="numeric" id="modalWineQty" value="1" min="1" max="500" onchange="syncWineQty(this.value)" aria-label="Numero di litri" data-aria-sl="Število litrov" data-aria-en="Number of litres" data-aria-it="Numero di litri" />
           <button type="button" class="qty-btn" onclick="stepWineQty(1)" aria-label="Più litri" data-aria-sl="Več litrov" data-aria-en="More litres" data-aria-it="Più litri"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
         <span class="qty-unit" id="modalWineQtyUnit" data-sl="liter" data-en="litre" data-it="litro">litro</span>
             <output class="wine-total" for="modalWineQty">6 €</output>
       </div>
       <div class="modal-actions">
-        <button type="button" class="btn btn-primary" id="mOrderBtn" data-sl="Povpraševanje za nakup" data-en="Order inquiry" data-it="Richiesta d&#x27;ordine">Richiesta d'ordine</button>
+        <button type="button" class="btn btn-primary" id="mOrderBtn" data-sl="Povpraševanje za nakup" data-en="Order enquiry" data-it="Richiesta d&#x27;ordine">Richiesta d'ordine</button>
         <a href="#degustacije" class="btn btn-outline" onclick="closeWineModal(); scrollToBooking(event)" data-sl="Rezerviraj obisk" data-en="Book a visit" data-it="Prenota una visita">Prenota una visita</a>
       </div>
       </div>
